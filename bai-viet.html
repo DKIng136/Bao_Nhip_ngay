@@ -3,52 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Đọc bài viết và nghe bản tin Podcast trên báo điện tử Nhịp Ngày.">
   <title>Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại — Nhịp Ngày</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body data-page="article" class="has-sticky-player">
-  <a href="#main-content" class="skip-link">Chuyển đến nội dung bài viết</a>
+<body class="co-trinh-phat">
+  <!-- ==================== ĐẦU TRANG ==================== -->
+  <header class="dau-trang">
+    <div class="khung-chua noi-dung-dau-trang">
+      <div class="logo">
+        <span class="logo-dong-tren">NHỊP</span>
+        <span class="logo-dong-duoi">NGÀY</span>
+      </div>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Nhịp Ngày - Trang chủ">
-        <span class="brand-top">NHỊP</span>
-        <span class="brand-bottom">NGÀY</span>
-      </a>
-
-      <div class="header-body">
-        <div class="header-top-row">
-          <p class="site-tagline">Tin tức mỗi ngày</p>
-          <nav class="utility-nav" aria-label="Điều hướng tiện ích">
-            <a href="index.html#toa-soan">Giới thiệu</a>
-            <a href="index.html#ban-tin-hang-ngay">Bản tin</a>
-            <a href="index.html#toa-soan">Liên hệ</a>
+      <div class="than-dau-trang">
+        <div class="hang-tren-dau-trang">
+          <p class="khau-hieu">Tin tức mỗi ngày</p>
+          <nav class="menu-tien-ich" aria-label="Tiện ích">
+            <a href="#chan-trang">Giới thiệu</a>
+            <a href="#chan-trang">Liên hệ</a>
           </nav>
         </div>
 
-        <div class="header-bottom-row">
-          <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu">
+        <div class="hang-duoi-dau-trang">
+          <button class="nut-mo-menu" id="nut-mo-menu" type="button" aria-label="Mở menu">
             <span></span><span></span><span></span>
           </button>
 
-          <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
-            <ul>
-              <li><a href="index.html" data-nav="home">Trang chủ</a></li>
-              <li><a href="chu-de.html" data-nav="topics">Chủ đề</a></li>
-            </ul>
+          <nav class="menu-chinh" aria-label="Điều hướng chính">
+            <a href="index.html">Trang chủ</a>
+            <a href="chu-de.html">Chủ đề</a>
           </nav>
 
-          <form class="header-search" action="tim-kiem.html" method="get" role="search">
-            <label for="header-search-input" class="sr-only">Tìm kiếm bài viết</label>
-            <input id="header-search-input" name="q" type="search" placeholder="Tìm kiếm..." size="27" autocomplete="off">
+          <form class="o-tim-kiem" action="tim-kiem.html" method="get">
+            <input type="search" name="q" placeholder="Tìm kiếm..." aria-label="Tìm kiếm">
             <button type="submit" aria-label="Tìm kiếm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
@@ -59,99 +52,115 @@
     </div>
   </header>
 
+  <div class="menu-dien-thoai" id="menu-dien-thoai" aria-hidden="true">
+    <div class="bang-menu-dien-thoai">
+      <div class="dau-menu-dien-thoai">
+        <div class="logo-menu-dien-thoai">NHỊP <span>NGÀY</span></div>
+        <button type="button" class="nut-dong-menu" id="nut-dong-menu" aria-label="Đóng menu">&times;</button>
+      </div>
+      <nav class="ds-menu-dien-thoai">
+        <a href="index.html">Trang chủ</a>
+        <a href="chu-de.html">Chủ đề</a>
+      </nav>
+    </div>
+  </div>
+
   <!-- ==================== THANH CHỦ ĐỀ NÓNG ==================== -->
-  <nav class="hot-topics-bar" aria-label="Chủ đề nóng">
-    <div class="container hot-topics-inner">
-      <span class="hot-badge">CHỦ ĐỀ NÓNG</span>
-      <ul class="hot-topics-list">
-        <li><a href="chu-de-nong.html?topic=tet" data-hot="tet">Tết</a></li>
-        <li><a href="chu-de-nong.html?topic=cong-nghe" data-hot="cong-nghe">Công nghệ</a></li>
-        <li><a href="chu-de-nong.html?topic=van-hoa" data-hot="van-hoa">Văn hóa</a></li>
-        <li><a href="chu-de-nong.html?topic=sach" data-hot="sach">Sách</a></li>
-      </ul>
-      <span class="header-date">Thứ Sáu, 25/12/2026</span>
+  <nav class="thanh-chu-de-nong" aria-label="Chủ đề nóng">
+    <div class="khung-chua noi-dung-chu-de-nong">
+      <span class="nhan-chu-de-nong">CHỦ ĐỀ NÓNG</span>
+      <div class="ds-chu-de-nong">
+        <a href="chuyen-muc.html?chu-de=cong-nghe">Công nghệ</a>
+        <a href="tim-kiem.html?q=V%C4%83n%20h%C3%B3a">Văn hóa</a>
+        <a href="tim-kiem.html?q=s%C3%A1ch">Sách</a>
+      </div>
     </div>
   </nav>
 
-  <!-- ==================== NỘI DUNG BÀI VIẾT ==================== -->
-  <main id="main-content" class="article-main">
-    <div class="container">
-      <!-- Thước đo độ sâu (Breadcrumb — Mục 2.1.2.4, Hình 2.38) -->
-      <nav class="breadcrumb" aria-label="Đường dẫn vị trí">
-        <ol id="article-breadcrumb">
-          <li><a href="index.html">Trang chủ</a></li>
-          <li><a href="chu-de.html">Chủ đề</a></li>
-          <li><a href="chuyen-muc.html?cat=cong-nghe" id="bc-cat-link">Công nghệ</a></li>
-          <li aria-current="page" id="bc-article-title">Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại</li>
-        </ol>
+  <!-- ==================== NỘI DUNG BÀI BÁO PODCAST ==================== -->
+  <main class="trang-bai-viet">
+    <div class="khung-chua">
+      <nav class="duong-dan" aria-label="Đường dẫn">
+        <a href="index.html">Trang chủ</a>
+        <span>&gt;</span>
+        <a href="chu-de.html">Chủ đề</a>
+        <span>&gt;</span>
+        <a href="chuyen-muc.html?chu-de=cong-nghe" id="duong-dan-chuyen-muc">Công nghệ</a>
+        <span>&gt;</span>
+        <strong id="duong-dan-tieu-de">Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại</strong>
       </nav>
 
-      <article class="article-container" id="article-content">
-        <header class="article-header">
-          <h1 class="article-title" id="article-title">Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại</h1>
-          <div class="article-meta-row">
-            <p class="article-meta" id="article-meta">
-              <a href="chuyen-muc.html?cat=cong-nghe" class="meta-cat-link">Công nghệ</a>
-              <span>&middot;</span>
-              <time datetime="2026-12-24">Ngày 24/12/2026</time>
-              <span>&middot;</span>
-              <span>3 phút đọc</span>
-            </p>
-            <button type="button" class="btn-listen-inline" id="btn-listen-article">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,3 19,12 5,21"></polygon></svg>
-              Nghe bản tin Podcast
-            </button>
-          </div>
-        </header>
+      <article class="khung-bai-viet">
+        <h1 class="tieu-de-bai-viet" id="tieu-de-bai">Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại</h1>
+        <p class="thong-tin-bai-viet">
+          <a href="chuyen-muc.html?chu-de=cong-nghe" class="chuyen-muc-bai-viet" id="chuyen-muc-bai">Công nghệ</a>
+          <span id="ngay-dang-bai">ngày 24/12/2026</span>
+        </p>
 
-        <figure class="article-figure">
-          <img id="article-image" src="images/ban-lam-viec.jpg" alt="Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại thông minh">
-          <figcaption id="article-caption">Học viên thực hành gọi video và kiểm tra tin nhắn cảnh báo lừa đảo trên điện thoại thông minh.</figcaption>
+        <!-- Khối Tác giả bài viết & Người đọc podcast (khớp Figma) -->
+        <div class="thanh-tac-gia">
+          <div class="muc-tac-gia">
+            <span class="bieu-tuong-tac-gia bieu-tuong-toi" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            </span>
+            <div>
+              <span class="vai-tro-tac-gia">Bài viết</span>
+              <strong class="ten-tac-gia" id="tac-gia-bai">Nguyễn Thị A</strong>
+            </div>
+          </div>
+
+          <div class="muc-tac-gia">
+            <span class="bieu-tuong-tac-gia bieu-tuong-do" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
+            </span>
+            <div>
+              <span class="vai-tro-tac-gia">Đọc podcast</span>
+              <strong class="ten-tac-gia" id="nguoi-doc-bai">Nguyễn Thị B</strong>
+            </div>
+          </div>
+        </div>
+
+        <figure class="anh-bai-viet">
+          <img id="hinh-anh-bai" src="images/ban-lam-viec.jpg" alt="Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại">
+          <figcaption id="chu-thich-anh-bai">Học viên thực hành gọi video và kiểm tra tin nhắn cảnh báo lừa đảo trên điện thoại thông minh.</figcaption>
         </figure>
 
-        <div class="article-body" id="article-body">
-          <p class="article-lead">
-            Mỗi sáng thứ Bảy, một nhóm tình nguyện viên trẻ lại mở lớp hướng dẫn miễn phí giúp người lớn tuổi làm quen và sử dụng điện thoại thông minh an toàn hơn trong đời sống hằng ngày.
-          </p>
-          <p>
-            Tại buổi học, học viên được cầm tay chỉ việc từng thao tác thiết thực như gọi video cho con cháu, đặt lịch khám bệnh trực tuyến, phóng to cỡ chữ hiển thị và đặc biệt là cách nhận biết các đường link, tin nhắn giả mạo lừa đảo.
-          </p>
-          <p>
-            Thay vì dùng nhiều thuật ngữ kỹ thuật khó nhớ, tài liệu thực hành được in chữ lớn kèm hình ảnh minh họa từng bước. Sau mỗi buổi, tình nguyện viên đều dành 20 phút để giải đáp những tình huống thực tế mà các bác gặp phải trong tuần.
-          </p>
-          <p>
-            Nhóm dự định mở thêm lớp buổi tối sau dịp Tết Nguyên đán để phục vụ thêm nhiều người cao tuổi tại các khu dân cư lân cận.
-          </p>
+        <div class="noi-dung-bai-viet" id="noi-dung-bai">
+          <p class="doan-mo-dau">Mỗi sáng thứ bảy, một nhóm tình nguyện viên mở lớp hướng dẫn người lớn tuổi dùng điện thoại thông minh.</p>
+          <p>Tại buổi học, học viên được cầm tay chỉ việc từng thao tác thiết thực như gọi video cho con cháu, đặt lịch khám bệnh trực tuyến, phóng to cỡ chữ hiển thị và đặc biệt là cách nhận biết các đường link, tin nhắn giả mạo lừa đảo.</p>
+          <p>Thay vì dùng nhiều thuật ngữ kỹ thuật khó nhớ, tài liệu thực hành được in chữ lớn kèm hình ảnh minh họa từng bước. Sau mỗi buổi, tình nguyện viên đều dành 20 phút để giải đáp những tình huống thực tế mà các bác gặp phải trong tuần.</p>
+          <p>Nhóm dự định mở thêm lớp buổi tối sau dịp Tết Nguyên đán để phục vụ thêm nhiều người cao tuổi tại các khu dân cư lân cận.</p>
         </div>
       </article>
 
-      <!-- MỤC ĐỌC TIẾP (Điều hướng liên kết liên quan theo ngữ cảnh — Mục 2.1.2.2) -->
-      <section class="related-section" aria-labelledby="related-heading">
-        <div class="section-header-row">
-          <h2 class="section-heading" id="related-heading">Đọc tiếp</h2>
-          <a href="chuyen-muc.html?cat=cong-nghe" class="view-all-link" id="related-more-link">Xem thêm trong chuyên mục &rarr;</a>
-        </div>
-        <div class="three-col-grid" id="related-articles-grid">
-          <!-- Render động theo chuyên mục cùng chủ đề bằng JS, có fallback tĩnh -->
-          <article class="news-card">
-            <a href="bai-viet.html?id=tram-do-khong-khi" class="card-link">
-              <div class="card-thumb"><img src="images/tram-do-khong-khi.svg" alt="Sinh viên chế tạo trạm đo không khí" loading="lazy"></div>
-              <span class="card-cat">Công nghệ</span>
-              <h3 class="card-title">Sinh viên chế tạo trạm đo không khí kết nối bản đồ cộng đồng</h3>
+      <!-- MỤC ĐỌC TIẾP -->
+      <section class="muc-doc-tiep">
+        <h2 class="tieu-de-muc">Đọc tiếp</h2>
+        <div class="luoi-3-cot" id="luoi-doc-tiep">
+          <article class="the-bai-viet">
+            <a href="bai-viet.html?ma=ho-kinh-doanh-truc-tuyen">
+              <img src="images/cua-hang.jpg" alt="Hộ kinh doanh nhỏ chuyển sang bán hàng trực tuyến trước Tết">
+              <span class="chuyen-muc-the">KINH TẾ</span>
+              <h3>Hộ kinh doanh nhỏ chuyển sang bán hàng trực tuyến trước Tết</h3>
+              <time class="ngay-dang-the">20/12/2026</time>
             </a>
           </article>
-          <article class="news-card">
-            <a href="bai-viet.html?id=tro-ly-so-hanh-chinh" class="card-link">
-              <div class="card-thumb"><img src="images/cong-nghe-ai.svg" alt="Trợ lý số hỗ trợ tra cứu thủ tục hành chính" loading="lazy"></div>
-              <span class="card-cat">Công nghệ</span>
-              <h3 class="card-title">Trợ lý số giúp người dân tra cứu thủ tục hành chính trong 2 phút</h3>
+
+          <article class="the-bai-viet">
+            <a href="bai-viet.html?ma=doi-bong-hoc-duong">
+              <img src="images/bong-da.jpg" alt="Đội bóng học đường vào chung kết sau loạt luân lưu">
+              <span class="chuyen-muc-the">THỂ THAO</span>
+              <h3>Đội bóng học đường vào chung kết sau loạt luân lưu</h3>
+              <time class="ngay-dang-the">20/12/2026</time>
             </a>
           </article>
-          <article class="news-card">
-            <a href="bai-viet.html?id=dien-mat-troi" class="card-link">
-              <div class="card-thumb"><img src="images/dien-mat-troi.jpg" alt="Điện mặt trời và một tương lai xanh hơn" loading="lazy"></div>
-              <span class="card-cat">Môi trường</span>
-              <h3 class="card-title">Điện mặt trời và một tương lai xanh hơn</h3>
+
+          <article class="the-bai-viet">
+            <a href="bai-viet.html?ma=dien-mat-troi">
+              <img src="images/dien-mat-troi.jpg" alt="Điện mặt trời và một tương lai xanh hơn">
+              <span class="chuyen-muc-the">MÔI TRƯỜNG</span>
+              <h3>Điện mặt trời và một tương lai xanh hơn</h3>
+              <time class="ngay-dang-the">20/12/2026</time>
             </a>
           </article>
         </div>
@@ -159,111 +168,107 @@
     </div>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer" id="toa-soan">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="brand-logo brand-logo--footer" aria-label="Nhịp Ngày - Trang chủ">
-            <span class="brand-top">NHỊP</span>
-            <span class="brand-bottom">NGÀY</span>
-          </a>
-          <p class="footer-tagline">Tin tức mỗi ngày, ngắn gọn để đọc và nghe.</p>
+  <!-- ==================== CHÂN TRANG ==================== -->
+  <footer class="chan-trang" id="chan-trang">
+    <div class="khung-chua luoi-chan-trang">
+      <div class="cot-logo-chan-trang">
+        <div class="logo logo-chan-trang">
+          <span class="logo-dong-tren">NHỊP</span>
+          <span class="logo-dong-duoi">NGÀY</span>
         </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Chuyên mục</h3>
-          <ul>
-            <li><a href="chuyen-muc.html?cat=thoi-su">Thời sự</a></li>
-            <li><a href="chuyen-muc.html?cat=kinh-te">Kinh tế</a></li>
-            <li><a href="chuyen-muc.html?cat=cong-nghe">Công nghệ</a></li>
-            <li><a href="chuyen-muc.html?cat=giao-duc">Giáo dục</a></li>
-            <li><a href="chuyen-muc.html?cat=van-hoa">Văn hóa</a></li>
-            <li><a href="chuyen-muc.html?cat=the-thao">Thể thao</a></li>
-            <li><a href="chuyen-muc.html?cat=moi-truong">Môi trường</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Về chúng tôi</h3>
-          <ul>
-            <li><a href="index.html#toa-soan">Giới thiệu</a></li>
-            <li><a href="index.html#ban-tin-hang-ngay">Bản tin hằng ngày</a></li>
-            <li><a href="bai-viet.html?id=lop-hoc-cong-nghe">Sự kiện &amp; Podcast</a></li>
-            <li><a href="sitemap.html">Sơ đồ website (Site map)</a></li>
-            <li><a href="index.html#toa-soan">Tuyển cộng tác viên</a></li>
-            <li><a href="index.html#toa-soan">Liên hệ</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">Tòa soạn</h3>
-          <address class="footer-address">
-            <p>Tổng biên tập: Nguyễn Minh An</p>
-            <p>12 đường Hoa Sữa, Hà Nội</p>
-            <p><a href="tel:0900000000">0900 000 000</a></p>
-            <p><a href="mailto:toasoan@example.com">toasoan@example.com</a></p>
-          </address>
-        </div>
+        <p class="khau-hieu-chan-trang">Tin tức mỗi ngày, dễ đọc và nghe.</p>
+        <p class="giay-phep">Số giấy phép: 1818/GP-BTTTT<br>do Bộ Thông tin và Truyền thông<br>cấp ngày 19/01/2021</p>
+        <p class="ban-quyen">&copy; 2026 Toàn bộ bản quyền thuộc Nhịp Ngày</p>
       </div>
 
-      <div class="footer-bottom">
-        <p>&copy; 2026 Nhịp Ngày. Trang báo minh họa phục vụ môn Thiết kế Web cơ bản, mọi thông tin đều là giả định.</p>
+      <div class="cot-chan-trang">
+        <h3>Về chúng tôi</h3>
+        <ul>
+          <li><a href="#chan-trang">Giới thiệu</a></li>
+          <li><a href="#chan-trang">Chính sách bảo mật</a></li>
+          <li><a href="#chan-trang">Điều khoản dịch vụ</a></li>
+          <li><a href="#chan-trang">Tuyển cộng tác viên</a></li>
+        </ul>
+      </div>
+
+      <div class="cot-chan-trang">
+        <h3>Tòa soạn</h3>
+        <p>Tổng biên tập: Nguyễn Văn A</p>
+        <p>Địa chỉ: số 36 đường Hoa Thánh, Hà Nội</p>
+        <p>Đường dây nóng: 0967 000 000</p>
+        <p>Quảng cáo: 066770508</p>
+        <p>Email: toasoan@gmail.com</p>
+      </div>
+
+      <div class="mang-xa-hoi">
+        <a href="#chan-trang" class="nut-mang-xa-hoi nut-facebook" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+        </a>
+        <a href="#chan-trang" class="nut-mang-xa-hoi nut-x" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#chan-trang" class="nut-mang-xa-hoi nut-tiktok" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </a>
+        <a href="#chan-trang" class="nut-mang-xa-hoi nut-youtube" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M10 15l5.19-3L10 9v6zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Nút mở lại Podcast nếu người dùng thu gọn -->
-  <button type="button" class="podcast-reopen-btn is-hidden" id="podcast-reopen-btn" aria-label="Mở trình phát Podcast">
-    &#127911; Mở Podcast
-  </button>
+  <!-- ==================== TRÌNH PHÁT PODCAST (Khớp Figma Desktop & Mobile) ==================== -->
+  <div class="thanh-podcast" role="region" aria-label="Trình phát podcast">
+    <audio id="am-thanh-podcast" src="audio/giong-doc-podcast.wav" loop preload="metadata"></audio>
 
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Quay về đầu trang" title="Lên đầu trang">&uarr;</button>
-
-  <!-- ==================== THANH PODCAST PLAYER CỐ ĐỊNH ĐÁY TRANG (HTML5 <audio>) ==================== -->
-  <div class="podcast-player" id="podcast-player" role="region" aria-label="Trình phát Podcast Nhịp Ngày">
-    <audio id="podcast-audio" preload="metadata"></audio>
-    <div class="container podcast-inner">
-      <div class="podcast-meta">
-        <span class="podcast-brand" aria-hidden="true">NHỊP <em>NGÀY</em></span>
-        <div class="podcast-titles">
-          <span class="podcast-kicker" id="podcast-kicker">Podcast · Công nghệ · Tập 1</span>
-          <strong class="podcast-current" id="podcast-title">Lớp học công nghệ miễn phí giúp người lớn tuổi</strong>
-          <span class="podcast-next" id="podcast-next">Tiếp theo: Phủ xanh mái nhà</span>
+    <div class="khung-chua noi-dung-podcast">
+      <!-- Thông tin tập & ảnh vuông -->
+      <div class="thong-tin-podcast">
+        <img id="anh-bia-podcast" src="images/ban-lam-viec.jpg" alt="Ảnh bìa podcast" class="anh-bia-podcast">
+        <div class="chu-podcast">
+          <span class="nhan-podcast" id="nhan-podcast">Podcast, Công nghệ</span>
+          <strong class="tieu-de-podcast" id="tieu-de-podcast">Lớp học công nghệ miễn phí…</strong>
+          <span class="tap-tiep-theo" id="tap-tiep-theo">Tiếp theo: Phủ xanh mái nhà</span>
         </div>
       </div>
 
-      <div class="podcast-center">
-        <div class="podcast-controls">
-          <button type="button" class="p-btn" id="btn-prev" aria-label="Tập trước" title="Tập trước">&#9198;</button>
-          <button type="button" class="p-btn p-btn--text" id="btn-back10" aria-label="Lùi 10 giây" title="Lùi 10 giây">-10s</button>
-          <button type="button" class="p-btn p-btn--play" id="btn-play" aria-label="Phát hoặc tạm dừng" title="Phát / Tạm dừng">&#9654;</button>
-          <button type="button" class="p-btn p-btn--text" id="btn-fwd30" aria-label="Tua tới 30 giây" title="Tua tới 30 giây">+30s</button>
-          <button type="button" class="p-btn" id="btn-next" aria-label="Tập tiếp theo" title="Tập tiếp theo">&#9197;</button>
+      <!-- Cụm nút phát & thanh tiến trình -->
+      <div class="giua-podcast">
+        <div class="cum-nut-podcast">
+          <button type="button" class="nut-podcast nut-toc-do-dt" id="nut-toc-do-dt">1x</button>
+          <button type="button" class="nut-podcast nut-vuong" id="nut-tap-truoc" aria-label="Tập trước">&#9198;</button>
+          <button type="button" class="nut-podcast" id="nut-lui-15s">&minus;15s</button>
+          <button type="button" class="nut-podcast nut-phat" id="nut-phat" aria-label="Phát hoặc tạm dừng">&#9654;</button>
+          <button type="button" class="nut-podcast" id="nut-tua-15s">+15s</button>
+          <button type="button" class="nut-podcast nut-vuong" id="nut-tap-sau" aria-label="Tập sau">&#9197;</button>
+          <button type="button" class="nut-podcast nut-vuong nut-chia-se-dt" aria-label="Chia sẻ">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 18 8a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
+          </button>
         </div>
-        <div class="podcast-progress-row">
-          <span class="p-time" id="p-current-time">0:00</span>
-          <input type="range" id="p-seek" class="p-seek" min="0" max="100" value="0" aria-label="Thanh tiến trình podcast">
-          <span class="p-time" id="p-duration">5:00</span>
+
+        <div class="thanh-tien-do">
+          <span id="thoi-gian-hien-tai">0:00</span>
+          <input type="range" id="thanh-tua-podcast" min="0" max="100" value="0" aria-label="Tiến độ podcast">
+          <span id="tong-thoi-gian">5:00</span>
         </div>
       </div>
 
-      <div class="podcast-extras">
-        <button type="button" class="p-util-btn" id="btn-speed" title="Đổi tốc độ phát">1x</button>
-        <div class="p-volume-wrap">
-          <button type="button" class="p-util-btn" id="btn-mute" aria-label="Tắt hoặc bật âm thanh" title="Âm lượng">Âm lượng</button>
-          <input type="range" id="p-volume" class="p-volume" min="0" max="1" step="0.05" value="0.85" aria-label="Mức âm lượng">
+      <!-- Âm lượng, tốc độ, Tự chuyển, Chia sẻ (Desktop) -->
+      <div class="ben-phai-podcast">
+        <div class="am-luong-podcast">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input type="range" id="thanh-am-luong" min="0" max="1" step="0.05" value="0.85" aria-label="Âm lượng">
         </div>
-        <button type="button" class="p-util-btn is-active" id="btn-autonext" aria-pressed="true" title="Tự chuyển tập tiếp theo">Tự chuyển</button>
-        <button type="button" class="p-util-btn" id="btn-share" title="Sao chép liên kết tập podcast">Chia sẻ</button>
-        <button type="button" class="p-util-btn p-util-btn--close" id="btn-toggle-player" aria-label="Thu gọn trình phát" title="Thu gọn trình phát">&times;</button>
+        <button type="button" class="nut-podcast nut-vuong" id="nut-toc-do">1x</button>
+        <button type="button" class="nut-podcast nut-vien">Tự chuyển</button>
+        <button type="button" class="nut-podcast nut-vuong" aria-label="Chia sẻ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 18 8a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/data.js"></script>
+  <script src="js/du-lieu-bai-viet.js"></script>
   <script src="js/main.js"></script>
   <script src="js/podcast.js"></script>
 </body>

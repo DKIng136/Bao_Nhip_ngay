@@ -1,145 +1,79 @@
-/* ==========================================================================
-   NHỊP NGÀY — Trình phát Podcast dùng thẻ <audio> HTML5 (Lặp đủ 5 phút)
-   Phát lặp lại file audio/giong-doc-podcast.wav liên tục cho đến hết 5:00.
-   ========================================================================== */
+/* JavaScript cơ bản cho Trình phát Podcast (lặp file giọng đọc đủ 5 phút) */
 
 document.addEventListener('DOMContentLoaded', function () {
-  const audio = document.getElementById('podcast-audio');
-  const player = document.getElementById('podcast-player');
-  if (!audio || !player) return;
+  const amThanh = document.getElementById('am-thanh-podcast');
+  const nutPhat = document.getElementById('nut-phat');
+  if (!amThanh || !nutPhat) return;
 
-  const $ = (id) => document.getElementById(id);
-  const playlist = (window.NHIP_NGAY_DATA && window.NHIP_NGAY_DATA.podcasts) || [];
-  if (!playlist.length) return;
+  const thanhTua = document.getElementById('thanh-tua-podcast');
+  const thoiGianHienTai = document.getElementById('thoi-gian-hien-tai');
+  const thanhAmLuong = document.getElementById('thanh-am-luong');
+  const nutTocDo = document.getElementById('nut-toc-do');
+  const nutTocDoDt = document.getElementById('nut-toc-do-dt');
 
-  const TOTAL_SECONDS = 300; // Tổng thời lượng 5 phút = 300 giây
-  const speeds = [1, 1.25, 1.5, 2, 0.75];
-  let index = window.NHIP_NGAY_CURRENT_PODCAST_INDEX || 0;
-  let speedIdx = 0;
-  let autoNext = true;
-  let elapsed = 0;
-  let timer = null;
+  const TONG_GIAY = 300; // 5 phút = 300 giây
+  const danhSachTocDo = [1, 1.25, 1.5, 2, 0.75];
+  let chiSoTocDo = 0;
+  let daPhat = 0;
+  let boDem = null;
 
-  audio.loop = true; // Tự động phát lặp file giọng đọc ngắn
+  const dinhDangGio = (giay) =>
+    Math.floor(giay / 60) + ':' + String(Math.floor(giay % 60)).padStart(2, '0');
 
-  const formatTime = (s) => {
-    const sec = Math.max(0, Math.floor(s));
-    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  const capNhatGiaoDien = () => {
+    thoiGianHienTai.textContent = dinhDangGio(daPhat);
+    thanhTua.value = (daPhat / TONG_GIAY) * 100;
   };
 
-  const paintTime = () => {
-    $('p-current-time').textContent = formatTime(elapsed);
-    $('p-duration').textContent = formatTime(TOTAL_SECONDS);
-    $('p-seek').value = (elapsed / TOTAL_SECONDS) * 100;
-  };
-
-  const stopTimer = () => {
-    clearInterval(timer);
-    timer = null;
-  };
-
-  const startTimer = () => {
-    stopTimer();
-    timer = setInterval(() => {
-      elapsed += 0.25 * speeds[speedIdx];
-      if (elapsed >= TOTAL_SECONDS) {
-        elapsed = TOTAL_SECONDS;
-        paintTime();
-        audio.pause();
-        if (autoNext) loadEpisode(index + 1, true);
-        return;
+  amThanh.onplay = () => {
+    if (daPhat >= TONG_GIAY) daPhat = 0;
+    nutPhat.innerHTML = '&#10074;&#10074;';
+    clearInterval(boDem);
+    boDem = setInterval(() => {
+      daPhat += 0.25 * danhSachTocDo[chiSoTocDo];
+      if (daPhat >= TONG_GIAY) {
+        daPhat = TONG_GIAY;
+        amThanh.pause();
       }
-      paintTime();
+      capNhatGiaoDien();
     }, 250);
   };
 
-  const toggleBar = (show) => {
-    player.classList.toggle('is-hidden', !show);
-    document.body.classList.toggle('has-sticky-player', show);
-    if ($('podcast-reopen-btn')) $('podcast-reopen-btn').classList.toggle('is-hidden', show);
+  amThanh.onpause = () => {
+    nutPhat.innerHTML = '&#9654;';
+    clearInterval(boDem);
   };
 
-  const loadEpisode = (i, autoPlay) => {
-    stopTimer();
-    audio.pause();
-    index = (i + playlist.length) % playlist.length;
-    const ep = playlist[index];
-    const nextEp = playlist[(index + 1) % playlist.length];
+  nutPhat.onclick = () => (amThanh.paused ? amThanh.play() : amThanh.pause());
 
-    audio.src = ep.src;
-    audio.playbackRate = speeds[speedIdx];
-    elapsed = 0;
-
-    $('podcast-kicker').textContent = ep.kicker;
-    $('podcast-title').textContent = ep.title;
-    $('podcast-next').textContent = 'Tiếp theo: ' + nextEp.title;
-    paintTime();
-
-    if (autoPlay) {
-      toggleBar(true);
-      audio.play().catch(() => {});
-    }
+  document.getElementById('nut-lui-15s').onclick = () => {
+    daPhat = Math.max(0, daPhat - 15);
+    capNhatGiaoDien();
   };
 
-  // Đồng bộ nút Phát/Tạm dừng & đồng hồ 5 phút với thẻ <audio>
-  audio.onplay = () => {
-    if (elapsed >= TOTAL_SECONDS) elapsed = 0;
-    $('btn-play').innerHTML = '&#10074;&#10074;';
-    startTimer();
-  };
-  audio.onpause = () => {
-    $('btn-play').innerHTML = '&#9654;';
-    stopTimer();
+  document.getElementById('nut-tua-15s').onclick = () => {
+    daPhat = Math.min(TONG_GIAY, daPhat + 15);
+    capNhatGiaoDien();
   };
 
-  // Các nút điều khiển
-  $('btn-play').onclick = () => (audio.paused ? audio.play() : audio.pause());
-  $('btn-back10').onclick = () => { elapsed = Math.max(0, elapsed - 10); paintTime(); };
-  $('btn-fwd30').onclick = () => { elapsed = Math.min(TOTAL_SECONDS, elapsed + 30); paintTime(); };
-  $('btn-prev').onclick = () => loadEpisode(index - 1, true);
-  $('btn-next').onclick = () => loadEpisode(index + 1, true);
-
-  $('p-seek').oninput = (e) => {
-    elapsed = (e.target.value / 100) * TOTAL_SECONDS;
-    paintTime();
+  thanhTua.oninput = (e) => {
+    daPhat = (e.target.value / 100) * TONG_GIAY;
+    capNhatGiaoDien();
   };
 
-  $('btn-speed').onclick = () => {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    audio.playbackRate = speeds[speedIdx];
-    $('btn-speed').textContent = speeds[speedIdx] + 'x';
+  if (thanhAmLuong) {
+    amThanh.volume = parseFloat(thanhAmLuong.value);
+    thanhAmLuong.oninput = (e) => (amThanh.volume = e.target.value);
+  }
+
+  const doiTocDo = () => {
+    chiSoTocDo = (chiSoTocDo + 1) % danhSachTocDo.length;
+    amThanh.playbackRate = danhSachTocDo[chiSoTocDo];
+    const nhan = danhSachTocDo[chiSoTocDo] + 'x';
+    if (nutTocDo) nutTocDo.textContent = nhan;
+    if (nutTocDoDt) nutTocDoDt.textContent = nhan;
   };
 
-  $('p-volume').oninput = (e) => {
-    audio.volume = e.target.value;
-    audio.muted = audio.volume === 0;
-    $('btn-mute').textContent = audio.muted ? 'Tắt tiếng' : 'Âm lượng';
-  };
-
-  $('btn-mute').onclick = () => {
-    audio.muted = !audio.muted;
-    $('btn-mute').textContent = audio.muted ? 'Tắt tiếng' : 'Âm lượng';
-  };
-
-  $('btn-autonext').onclick = () => {
-    autoNext = !autoNext;
-    $('btn-autonext').classList.toggle('is-active', autoNext);
-    $('btn-autonext').setAttribute('aria-pressed', String(autoNext));
-  };
-
-  $('btn-share').onclick = () => {
-    navigator.clipboard && navigator.clipboard.writeText(window.location.href);
-    if (window.showNhipNgayToast) window.showNhipNgayToast('Đã sao chép liên kết Podcast!');
-  };
-
-  $('btn-toggle-player').onclick = () => { audio.pause(); toggleBar(false); };
-  if ($('podcast-reopen-btn')) $('podcast-reopen-btn').onclick = () => toggleBar(true);
-  if ($('btn-play-bulletin')) $('btn-play-bulletin').onclick = () => loadEpisode(2, true);
-  if ($('btn-listen-article')) $('btn-listen-article').onclick = () => {
-    toggleBar(true);
-    audio.paused ? audio.play() : audio.pause();
-  };
-
-  audio.volume = parseFloat($('p-volume').value);
-  loadEpisode(index, false);
+  if (nutTocDo) nutTocDo.onclick = doiTocDo;
+  if (nutTocDoDt) nutTocDoDt.onclick = doiTocDo;
 });

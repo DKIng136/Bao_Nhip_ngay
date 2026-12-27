@@ -1,235 +1,280 @@
 /* ==========================================================================
-   NHỊP NGÀY — CSS3 Media Queries (Responsive Design — Chương 3, Mục 3.3.4)
-   Đảm bảo hiển thị tốt trên Desktop, Tablet và Mobile, không cuộn ngang.
+   NHỊP NGÀY — Giao diện Tablet & Điện thoại (Khớp màn hình 390px trong Figma)
    ========================================================================== */
 
-/* Tablet lớn & Laptop nhỏ (<= 1024px) */
+/* Tablet (<= 1024px) */
 @media screen and (max-width: 1024px) {
-  .home-top-layout {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+  .khung-chua {
+    padding: 0 24px;
   }
 
-  .featured-column {
-    grid-column: span 8;
+  .bo-cuc-trang-chu {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .quick-news-box {
-    grid-column: span 4;
+  .cot-ben-phai {
+    border-left: 0;
+    padding-left: 0;
   }
 
-  .sidebar-column {
-    grid-column: span 12;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
+  .luoi-chu-de {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
-  .event-card {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    padding: 18px;
-    background: var(--color-surface-muted);
+  .luoi-chan-trang {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .dark-band-layout {
-    gap: 24px;
-  }
-
-  .spotlight-article {
-    grid-column: span 6;
-  }
-
-  .latest-updates {
-    grid-column: span 6;
-    padding-left: 24px;
-  }
-
-  .podcast-inner {
+  .noi-dung-podcast {
     grid-template-columns: 1fr 1.3fr;
   }
 
-  .podcast-extras {
+  .ben-phai-podcast {
     grid-column: 1 / -1;
     justify-content: center;
-    padding-top: 6px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  body.has-sticky-player .site-footer {
-    padding-bottom: 168px;
+  body.co-trinh-phat {
+    padding-bottom: 145px;
   }
 }
 
-/* Tablet nhỏ (<= 820px) */
-@media screen and (max-width: 820px) {
-  .header-inner {
+/* Điện thoại di động (<= 768px — khớp trực tiếp bản thiết kế 390px trong Figma) */
+@media screen and (max-width: 768px) {
+  .khung-chua {
+    padding: 0 20px;
+  }
+
+  /* 1. Đầu trang di động (ĐT Đầu trang) */
+  .noi-dung-dau-trang {
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
-  .header-top-row {
-    flex-wrap: wrap;
+  .noi-dung-dau-trang {
+    position: relative;
   }
 
-  .header-bottom-row {
-    flex-wrap: wrap;
-    gap: 12px;
+  .logo-dong-tren,
+  .logo-dong-duoi {
+    font-size: 20px;
   }
 
-  .mobile-menu-toggle {
-    display: inline-flex;
+  .hang-tren-dau-trang {
+    position: absolute;
+    top: 16px;
+    left: 88px;
   }
 
-  .primary-nav {
-    order: 3;
-    width: 100%;
-    display: none;
-    padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  .khau-hieu {
+    font-size: 14px;
+    font-weight: 500;
   }
 
-  .primary-nav.is-open {
-    display: block;
-  }
-
-  .primary-nav ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-
-  .primary-nav a {
-    padding: 10px 12px;
-  }
-
-  .header-search {
-    flex: 1;
-    width: auto;
-    min-width: 200px;
-  }
-
-  .featured-column,
-  .quick-news-box {
-    grid-column: span 12;
-  }
-
-  .sidebar-column {
-    grid-template-columns: 1fr;
-  }
-
-  .spotlight-article,
-  .latest-updates {
-    grid-column: span 12;
-  }
-
-  .latest-updates {
-    border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    padding-left: 0;
-    padding-top: 24px;
-  }
-
-  .three-col-grid,
-  .sitemap-grid,
-  .topics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Điện thoại di động (<= 600px) */
-@media screen and (max-width: 600px) {
-  .container {
-    padding: 0 16px;
-  }
-
-  .brand-top,
-  .brand-bottom {
-    font-size: 1.45rem;
-  }
-
-  .utility-nav {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .header-date {
+  .menu-tien-ich,
+  .menu-chinh {
     display: none;
   }
 
-  .featured-grid,
-  .three-col-grid,
-  .sitemap-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .topics-page-title {
-    font-size: 1.75rem;
-    margin-bottom: 24px;
-  }
-
-  .topics-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .spotlight-title,
-  .article-title,
-  .category-title {
-    font-size: 1.55rem;
-  }
-
-  .page-search-row {
-    flex-direction: column;
-  }
-
-  .podcast-inner {
-    grid-template-columns: 1fr;
+  .hang-duoi-dau-trang {
     gap: 10px;
   }
 
-  .podcast-brand {
+  .nut-mo-menu {
+    display: flex;
+  }
+
+  .o-tim-kiem {
+    flex: 1;
+    width: auto;
+    border-bottom: 0;
+    background: #2b2f3a;
+    border-radius: 3px;
+    padding: 2px 6px 2px 10px;
+  }
+
+  /* 2. Thanh Chủ đề nóng di động */
+  .noi-dung-chu-de-nong {
+    gap: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nhan-chu-de-nong {
+    font-size: 11px;
+    padding: 7px 18px 7px 10px;
+  }
+
+  .ds-chu-de-nong {
+    gap: 16px;
+  }
+
+  .ds-chu-de-nong a {
+    font-size: 14px;
+  }
+
+  /* 3. Dải Tin nóng di động */
+  .dai-tin-nong {
+    padding: 24px 0 28px;
+  }
+
+  .luoi-tin-nong {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .tieu-de-tin-nong {
+    font-size: 26px;
+  }
+
+  .mo-ta-tin-nong {
     display: none;
   }
 
-  .p-volume {
+  /* 4. Thứ tự khối Trang chủ di động: 9 bài -> Tin nhanh -> Sự kiện -> Bản tin -> Xem thêm */
+  .noi-dung-trang-chu {
+    padding: 26px 0 40px;
+  }
+
+  .bo-cuc-trang-chu {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .muc-tin-moi {
+    order: 1;
+    width: 100%;
+  }
+
+  .nhom-3-bai-cuoi {
+    order: 2;
+    width: 100%;
+  }
+
+  .cot-ben-phai {
+    order: 3;
+    width: 100%;
+  }
+
+  .khung-xem-them {
+    order: 4;
+    width: 100%;
+  }
+
+  .luoi-2-cot,
+  .luoi-3-cot {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Tin nhanh trên di động căn trái khớp Figma */
+  .hop-tin-nhanh {
+    text-align: left;
+    border-top: 0;
+  }
+
+  .ds-tin-nhanh li {
+    padding: 9px 0;
+  }
+
+  .nut-den {
+    width: 200px;
+    padding: 13px 0;
+    font-size: 16px;
+  }
+
+  /* 5. Trang Bài báo podcast di động */
+  .tieu-de-bai-viet,
+  .tieu-de-trang {
+    font-size: 26px;
+  }
+
+  .thanh-tac-gia {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .noi-dung-bai-viet {
+    font-size: 16px;
+  }
+
+  /* 6. Trang Chủ đề di động (2 cột x 4 hàng khớp Figma 169x112px) */
+  .luoi-chu-de {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .o-chu-de {
+    height: 112px;
+  }
+
+  .o-chu-de span {
+    font-size: 20px;
+  }
+
+  /* 7. Trang Tìm kiếm di động có ô nhập + nút đỏ */
+  .o-tim-kiem-dien-thoai {
+    display: flex;
+  }
+
+  /* 8. Chân trang di động xếp dọc + 4 icon MXH nằm ngang 1 hàng */
+  .luoi-chan-trang {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mang-xa-hoi {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  /* 9. Trình phát Podcast di động (khớp frame ĐT Trình phát) */
+  .noi-dung-podcast {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .anh-bia-podcast {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tap-tiep-theo,
+  .ben-phai-podcast {
     display: none;
   }
 
-  body.has-sticky-player .site-footer {
-    padding-bottom: 215px;
+  .giua-podcast {
+    flex-direction: column-reverse;
+    gap: 8px;
   }
 
-  body.has-sticky-player .back-to-top {
-    bottom: 196px;
-  }
-}
-
-/* Chế độ in ấn (CSS3 Media Type: print — Bảng 3.10) */
-@media print {
-  .site-header,
-  .hot-topics-bar,
-  .podcast-player,
-  .podcast-reopen-btn,
-  .back-to-top,
-  .btn-listen-inline,
-  .related-section {
-    display: none !important;
+  .cum-nut-podcast {
+    justify-content: space-between;
+    gap: 6px;
   }
 
-  body {
-    color: #000000;
-    background: #ffffff;
+  .nut-toc-do-dt,
+  .nut-chia-se-dt {
+    display: inline-flex;
   }
 
-  .article-container {
-    max-width: 100%;
-    margin: 0;
+  .nut-toc-do-dt {
+    background: transparent;
+    border: 0;
+    padding: 0 4px;
+  }
+
+  body.co-trinh-phat {
+    padding-bottom: 155px;
   }
 }
