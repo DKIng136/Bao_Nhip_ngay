@@ -72,35 +72,23 @@ window.NHIP_NGAY_DATA = {
       articleId: 'lop-hoc-cong-nghe',
       kicker: 'Podcast · Công nghệ · Tập 1',
       title: 'Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại',
-      src: 'audio/tap-1-lop-hoc-cong-nghe.wav'
+      src: 'audio/giong-doc-podcast.wav'
     },
     {
       id: 'tap-2',
       articleId: 'phu-xanh-mai-nha',
       kicker: 'Podcast · Thời sự · Tập 2',
       title: 'Phủ xanh mái nhà: cách làm mát đô thị từ những khu vườn nhỏ',
-      src: 'audio/tap-2-phu-xanh-mai-nha.wav'
+      src: 'audio/giong-doc-podcast.wav'
     },
     {
       id: 'tap-3',
       articleId: 'dem-hoi-van-hoa',
       kicker: 'Podcast · Bản tin 24 giờ',
       title: 'Bản tin 24 giờ — Thứ Sáu, 25/12/2026',
-      src: 'audio/tap-3-ban-tin-24h.wav'
+      src: 'audio/giong-doc-podcast.wav'
     }
   ],
-
-  bulletin24h: {
-    kicker: 'Podcast · Bản tin 24 giờ',
-    title: 'Bản tin 24 giờ — Thứ Sáu, 25/12/2026',
-    paragraphs: [
-      'Chào mừng bạn đến với Bản tin 24 giờ của báo điện tử Nhịp Ngày, phát hành thứ Sáu ngày 25 tháng 12 năm 2026.',
-      'Tin nổi bật trong ngày: Mỗi sáng thứ Bảy, nhóm tình nguyện viên trẻ tổ chức lớp học công nghệ miễn phí giúp người lớn tuổi tập gọi video, đặt lịch khám và nhận biết tin nhắn lừa đảo.',
-      'Tại các khu đô thị lớn, mô hình phủ xanh mái nhà từ những khu vườn nhỏ đang giúp hạ nhiệt từ 3 đến 4 độ C cho tầng áp mái.',
-      'Trong lĩnh vực văn hóa, đêm hội văn hóa dân gian bên hồ chính thức trở lại dịp năm mới với múa rối nước, hát dân ca và nhiều trò chơi truyền thống.',
-      'Cảm ơn bạn đã lắng nghe Nhịp Ngày — Tin tức mỗi ngày, ngắn gọn để đọc và nghe.'
-    ]
-  },
 
   articles: [
     {

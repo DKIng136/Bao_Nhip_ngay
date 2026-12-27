@@ -1,472 +1,145 @@
 /* ==========================================================================
-   NHỊP NGÀY — Trình phát Podcast ĐỌC BÀI TIẾNG VIỆT (Web Speech API)
-   Hỗ trợ: Đọc bài báo & Bản tin 24h bằng giọng tiếng Việt (vi-VN),
-           highlight từng đoạn đang đọc, Phát/Tạm dừng, -10s, +30s,
-           Thanh tiến trình, Chuyển bài, Tốc độ (0.75x - 2x), Âm lượng,
-           Tự chuyển bài tiếp theo, Chia sẻ, Thu gọn.
+   NHỊP NGÀY — Trình phát Podcast dùng thẻ <audio> HTML5 (Lặp đủ 5 phút)
+   Phát lặp lại file audio/giong-doc-podcast.wav liên tục cho đến hết 5:00.
    ========================================================================== */
 
-(function () {
-  'use strict';
+document.addEventListener('DOMContentLoaded', function () {
+  const audio = document.getElementById('podcast-audio');
+  const player = document.getElementById('podcast-player');
+  if (!audio || !player) return;
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var playerBar = document.getElementById('podcast-player');
-    if (!playerBar) return;
+  const $ = (id) => document.getElementById(id);
+  const playlist = (window.NHIP_NGAY_DATA && window.NHIP_NGAY_DATA.podcasts) || [];
+  if (!playlist.length) return;
 
-    var data = window.NHIP_NGAY_DATA || { articles: [], podcasts: [], bulletin24h: null };
-    var articles = data.articles || [];
-    var pageType = document.body.getAttribute('data-page');
-    var hasSpeech = 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+  const TOTAL_SECONDS = 300; // Tổng thời lượng 5 phút = 300 giây
+  const speeds = [1, 1.25, 1.5, 2, 0.75];
+  let index = window.NHIP_NGAY_CURRENT_PODCAST_INDEX || 0;
+  let speedIdx = 0;
+  let autoNext = true;
+  let elapsed = 0;
+  let timer = null;
 
-    var audioFallback = document.getElementById('podcast-audio');
-    var kickerEl = document.getElementById('podcast-kicker');
-    var titleEl = document.getElementById('podcast-title');
-    var nextEl = document.getElementById('podcast-next');
-    var btnPlay = document.getElementById('btn-play');
-    var btnPrev = document.getElementById('btn-prev');
-    var btnNext = document.getElementById('btn-next');
-    var btnBack10 = document.getElementById('btn-back10');
-    var btnFwd30 = document.getElementById('btn-fwd30');
-    var seekSlider = document.getElementById('p-seek');
-    var currentTimeEl = document.getElementById('p-current-time');
-    var durationEl = document.getElementById('p-duration');
-    var btnSpeed = document.getElementById('btn-speed');
-    var btnMute = document.getElementById('btn-mute');
-    var volumeSlider = document.getElementById('p-volume');
-    var btnAutoNext = document.getElementById('btn-autonext');
-    var btnShare = document.getElementById('btn-share');
-    var btnToggle = document.getElementById('btn-toggle-player');
-    var btnReopen = document.getElementById('podcast-reopen-btn');
-    var btnPlayBulletin = document.getElementById('btn-play-bulletin');
-    var btnListenArticle = document.getElementById('btn-listen-article');
+  audio.loop = true; // Tự động phát lặp file giọng đọc ngắn
 
-    /* Xác định danh sách mục có thể đọc */
-    var currentArtId = new URLSearchParams(window.location.search).get('id') || 'lop-hoc-cong-nghe';
-    var currentArtIdx = articles.findIndex(function (a) { return a.id === currentArtId; });
-    if (currentArtIdx < 0) currentArtIdx = 0;
+  const formatTime = (s) => {
+    const sec = Math.max(0, Math.floor(s));
+    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  };
 
-    var speeds = [1, 1.25, 1.5, 2, 0.75];
-    var speedIdx = 0;
-    var autoNext = true;
-    var isMuted = false;
-    var volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.85;
+  const paintTime = () => {
+    $('p-current-time').textContent = formatTime(elapsed);
+    $('p-duration').textContent = formatTime(TOTAL_SECONDS);
+    $('p-seek').value = (elapsed / TOTAL_SECONDS) * 100;
+  };
 
-    /* Trạng thái đọc giọng nói */
-    var CPS = 14; // Tốc độ ước tính ~14 ký tự/giây ở tốc độ 1x
-    var segments = []; // { text, start, end, pIndex }
-    var fullText = '';
-    var charPos = 0;
-    var isPlaying = false;
-    var runId = 0;
-    var progressTimer = null;
-    var isBulletinMode = (pageType === 'home');
+  const stopTimer = () => {
+    clearInterval(timer);
+    timer = null;
+  };
 
-    function formatTime(sec) {
-      if (!isFinite(sec) || sec < 0) return '0:00';
-      var m = Math.floor(sec / 60);
-      var s = Math.floor(sec % 60);
-      return m + ':' + (s < 10 ? '0' : '') + s;
-    }
-
-    function charsToSeconds(chars) {
-      return Math.round(chars / (CPS * speeds[speedIdx]));
-    }
-
-    function openPlayer() {
-      playerBar.classList.remove('is-hidden');
-      document.body.classList.add('has-sticky-player');
-      if (btnReopen) btnReopen.classList.add('is-hidden');
-    }
-
-    function closePlayer() {
-      playerBar.classList.add('is-hidden');
-      document.body.classList.remove('has-sticky-player');
-      if (btnReopen) btnReopen.classList.remove('is-hidden');
-    }
-
-    function clearParagraphHighlight() {
-      document.querySelectorAll('#article-body p.is-reading').forEach(function (p) {
-        p.classList.remove('is-reading');
-      });
-    }
-
-    function highlightActiveParagraph(pos) {
-      if (pageType !== 'article' || isBulletinMode) return;
-      var bodyPs = document.querySelectorAll('#article-body p');
-      if (!bodyPs.length) return;
-
-      var activeP = -1;
-      for (var i = 0; i < segments.length; i++) {
-        if (pos >= segments[i].start && pos <= segments[i].end) {
-          activeP = segments[i].pIndex;
-          break;
-        }
-      }
-
-      bodyPs.forEach(function (p, idx) {
-        if (idx === activeP && isPlaying) {
-          p.classList.add('is-reading');
-        } else {
-          p.classList.remove('is-reading');
-        }
-      });
-    }
-
-    function buildTextSegments(titleStr, paragraphList) {
-      segments = [];
-      var cursor = 0;
-      var parts = [];
-
-      if (titleStr) {
-        var cleanTitle = titleStr.trim();
-        parts.push(cleanTitle);
-        segments.push({ text: cleanTitle, start: 0, end: cleanTitle.length, pIndex: -1 });
-        cursor = cleanTitle.length + 2; // ". "
-      }
-
-      paragraphList.forEach(function (para, idx) {
-        var clean = para.trim();
-        if (!clean) return;
-        parts.push(clean);
-        segments.push({
-          text: clean,
-          start: cursor,
-          end: cursor + clean.length,
-          pIndex: idx
-        });
-        cursor += clean.length + 2;
-      });
-
-      fullText = parts.join('. ');
-      if (seekSlider) {
-        seekSlider.min = 0;
-        seekSlider.max = Math.max(1, fullText.length);
-      }
-    }
-
-    function paintProgress() {
-      if (seekSlider) seekSlider.value = Math.min(fullText.length, Math.max(0, charPos));
-      if (currentTimeEl) currentTimeEl.textContent = formatTime(charsToSeconds(charPos));
-      if (durationEl) durationEl.textContent = formatTime(charsToSeconds(fullText.length));
-      highlightActiveParagraph(charPos);
-    }
-
-    function updatePlayButton() {
-      if (!btnPlay) return;
-      if (isPlaying) {
-        btnPlay.innerHTML = '&#10074;&#10074;';
-        btnPlay.setAttribute('aria-label', 'Tạm dừng đọc bài');
-      } else {
-        btnPlay.innerHTML = '&#9654;';
-        btnPlay.setAttribute('aria-label', 'Phát giọng đọc tiếng Việt');
-      }
-    }
-
-    function pickVietnameseVoice() {
-      if (!hasSpeech) return null;
-      var voices = window.speechSynthesis.getVoices() || [];
-      /* Ưu tiên giọng vi-VN chuẩn (Microsoft HoaiMy/NamMinh trên Edge hoặc Google Tiếng Việt) */
-      var preferred = voices.find(function (v) {
-        return v.lang && v.lang.toLowerCase().indexOf('vi') === 0 &&
-               /hoaimy|namminh|google|natural|online/i.test(v.name || '');
-      });
-      if (preferred) return preferred;
-      return voices.find(function (v) {
-        return v.lang && v.lang.toLowerCase().indexOf('vi') === 0;
-      }) || null;
-    }
-
-    function stopSpeaking() {
-      runId++;
-      isPlaying = false;
-      window.clearInterval(progressTimer);
-      progressTimer = null;
-      if (hasSpeech) {
-        window.speechSynthesis.cancel();
-      }
-      if (audioFallback && !audioFallback.paused) {
-        audioFallback.pause();
-      }
-      clearParagraphHighlight();
-      updatePlayButton();
-    }
-
-    function startSpeaking() {
-      if (!fullText) return;
-      if (!hasSpeech) {
-        /* Fallback nếu trình duyệt quá cũ không hỗ trợ SpeechSynthesis */
-        if (audioFallback) {
-          audioFallback.src = 'audio/tap-1-lop-hoc-cong-nghe.wav';
-          audioFallback.play();
-          isPlaying = true;
-          updatePlayButton();
-        }
+  const startTimer = () => {
+    stopTimer();
+    timer = setInterval(() => {
+      elapsed += 0.25 * speeds[speedIdx];
+      if (elapsed >= TOTAL_SECONDS) {
+        elapsed = TOTAL_SECONDS;
+        paintTime();
+        audio.pause();
+        if (autoNext) loadEpisode(index + 1, true);
         return;
       }
+      paintTime();
+    }, 250);
+  };
 
-      stopSpeaking();
-      if (charPos >= fullText.length - 2) charPos = 0;
+  const toggleBar = (show) => {
+    player.classList.toggle('is-hidden', !show);
+    document.body.classList.toggle('has-sticky-player', show);
+    if ($('podcast-reopen-btn')) $('podcast-reopen-btn').classList.toggle('is-hidden', show);
+  };
 
-      var myRun = runId;
-      var startFrom = Math.floor(charPos);
-      var sliceText = fullText.slice(startFrom);
-      var utter = new window.SpeechSynthesisUtterance(sliceText);
-      utter.lang = 'vi-VN';
-      utter.rate = speeds[speedIdx];
-      utter.volume = isMuted ? 0 : volume;
+  const loadEpisode = (i, autoPlay) => {
+    stopTimer();
+    audio.pause();
+    index = (i + playlist.length) % playlist.length;
+    const ep = playlist[index];
+    const nextEp = playlist[(index + 1) % playlist.length];
 
-      var viVoice = pickVietnameseVoice();
-      if (viVoice) {
-        utter.voice = viVoice;
-      } else if (nextEl) {
-        nextEl.textContent = 'Mẹo: Dùng Microsoft Edge hoặc cài giọng Tiếng Việt trên Windows để nghe hay nhất.';
-      }
+    audio.src = ep.src;
+    audio.playbackRate = speeds[speedIdx];
+    elapsed = 0;
 
-      isPlaying = true;
-      openPlayer();
-      updatePlayButton();
-      paintProgress();
+    $('podcast-kicker').textContent = ep.kicker;
+    $('podcast-title').textContent = ep.title;
+    $('podcast-next').textContent = 'Tiếp theo: ' + nextEp.title;
+    paintTime();
 
-      /* Cập nhật thanh tiến trình mượt theo tốc độ đọc */
-      progressTimer = window.setInterval(function () {
-        if (myRun !== runId || !isPlaying) return;
-        charPos = Math.min(fullText.length - 1, charPos + (CPS * speeds[speedIdx]) / 4);
-        paintProgress();
-      }, 250);
-
-      utter.onboundary = function (ev) {
-        if (myRun !== runId) return;
-        if (typeof ev.charIndex === 'number') {
-          charPos = Math.min(fullText.length, startFrom + ev.charIndex);
-          paintProgress();
-        }
-      };
-
-      utter.onend = function () {
-        if (myRun !== runId) return;
-        stopSpeaking();
-        charPos = fullText.length;
-        paintProgress();
-
-        if (autoNext) {
-          if (pageType === 'article' && articles.length > 1) {
-            var nextArt = articles[(currentArtIdx + 1) % articles.length];
-            window.location.href = 'bai-viet.html?id=' + encodeURIComponent(nextArt.id) + '&play=1';
-          } else if (isBulletinMode && articles.length > 0) {
-            /* Hết Bản tin 24h ở Trang chủ -> tự đọc bài nổi bật đầu tiên */
-            loadArticleSpeech(0, true);
-          }
-        }
-      };
-
-      utter.onerror = function () {
-        if (myRun !== runId) return;
-        stopSpeaking();
-      };
-
-      window.speechSynthesis.speak(utter);
+    if (autoPlay) {
+      toggleBar(true);
+      audio.play().catch(() => {});
     }
+  };
 
-    function seekToChar(targetChar) {
-      var wasPlaying = isPlaying;
-      stopSpeaking();
-      charPos = Math.max(0, Math.min(Math.max(0, fullText.length - 1), targetChar));
-      paintProgress();
-      if (wasPlaying) startSpeaking();
-    }
+  // Đồng bộ nút Phát/Tạm dừng & đồng hồ 5 phút với thẻ <audio>
+  audio.onplay = () => {
+    if (elapsed >= TOTAL_SECONDS) elapsed = 0;
+    $('btn-play').innerHTML = '&#10074;&#10074;';
+    startTimer();
+  };
+  audio.onpause = () => {
+    $('btn-play').innerHTML = '&#9654;';
+    stopTimer();
+  };
 
-    function loadBulletin24h(shouldPlay) {
-      isBulletinMode = true;
-      var bul = data.bulletin24h || {
-        kicker: 'Podcast · Bản tin 24 giờ',
-        title: 'Bản tin 24 giờ — Thứ Sáu, 25/12/2026',
-        paragraphs: ['Bản tin 24 giờ của báo điện tử Nhịp Ngày.']
-      };
-      var firstArt = articles[0];
-      if (kickerEl) kickerEl.textContent = bul.kicker + ' · Giọng đọc tiếng Việt';
-      if (titleEl) titleEl.textContent = bul.title;
-      if (nextEl && firstArt) nextEl.textContent = 'Tiếp theo: ' + firstArt.title;
+  // Các nút điều khiển
+  $('btn-play').onclick = () => (audio.paused ? audio.play() : audio.pause());
+  $('btn-back10').onclick = () => { elapsed = Math.max(0, elapsed - 10); paintTime(); };
+  $('btn-fwd30').onclick = () => { elapsed = Math.min(TOTAL_SECONDS, elapsed + 30); paintTime(); };
+  $('btn-prev').onclick = () => loadEpisode(index - 1, true);
+  $('btn-next').onclick = () => loadEpisode(index + 1, true);
 
-      buildTextSegments('', bul.paragraphs);
-      charPos = 0;
-      paintProgress();
-      if (shouldPlay) startSpeaking();
-    }
+  $('p-seek').oninput = (e) => {
+    elapsed = (e.target.value / 100) * TOTAL_SECONDS;
+    paintTime();
+  };
 
-    function loadArticleSpeech(artIndex, shouldPlay) {
-      isBulletinMode = false;
-      currentArtIdx = (artIndex + articles.length) % articles.length;
-      var art = articles[currentArtIdx];
-      var nextArt = articles[(currentArtIdx + 1) % articles.length];
-      if (!art) return;
+  $('btn-speed').onclick = () => {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    audio.playbackRate = speeds[speedIdx];
+    $('btn-speed').textContent = speeds[speedIdx] + 'x';
+  };
 
-      var catName = (data.categories && data.categories[art.category])
-        ? data.categories[art.category].name
-        : 'Tin tức';
+  $('p-volume').oninput = (e) => {
+    audio.volume = e.target.value;
+    audio.muted = audio.volume === 0;
+    $('btn-mute').textContent = audio.muted ? 'Tắt tiếng' : 'Âm lượng';
+  };
 
-      if (kickerEl) kickerEl.textContent = 'Đọc bài tiếng Việt · ' + catName + ' · Tập ' + (currentArtIdx + 1);
-      if (titleEl) titleEl.textContent = art.title;
-      if (nextEl && nextArt) nextEl.textContent = 'Tiếp theo: ' + nextArt.title;
+  $('btn-mute').onclick = () => {
+    audio.muted = !audio.muted;
+    $('btn-mute').textContent = audio.muted ? 'Tắt tiếng' : 'Âm lượng';
+  };
 
-      buildTextSegments(art.title, art.paragraphs || []);
-      charPos = 0;
-      paintProgress();
-      if (shouldPlay) startSpeaking();
-    }
+  $('btn-autonext').onclick = () => {
+    autoNext = !autoNext;
+    $('btn-autonext').classList.toggle('is-active', autoNext);
+    $('btn-autonext').setAttribute('aria-pressed', String(autoNext));
+  };
 
-    /* Nạp danh sách giọng đọc khi trình duyệt sẵn sàng */
-    if (hasSpeech && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = function () {
-        pickVietnameseVoice();
-      };
-    }
+  $('btn-share').onclick = () => {
+    navigator.clipboard && navigator.clipboard.writeText(window.location.href);
+    if (window.showNhipNgayToast) window.showNhipNgayToast('Đã sao chép liên kết Podcast!');
+  };
 
-    /* Khởi tạo nội dung đọc theo trang hiện tại */
-    if (pageType === 'article') {
-      loadArticleSpeech(currentArtIdx, false);
-    } else {
-      loadBulletin24h(false);
-    }
+  $('btn-toggle-player').onclick = () => { audio.pause(); toggleBar(false); };
+  if ($('podcast-reopen-btn')) $('podcast-reopen-btn').onclick = () => toggleBar(true);
+  if ($('btn-play-bulletin')) $('btn-play-bulletin').onclick = () => loadEpisode(2, true);
+  if ($('btn-listen-article')) $('btn-listen-article').onclick = () => {
+    toggleBar(true);
+    audio.paused ? audio.play() : audio.pause();
+  };
 
-    /* Sự kiện các nút điều khiển */
-    if (btnPlay) {
-      btnPlay.addEventListener('click', function () {
-        if (isPlaying) {
-          stopSpeaking();
-        } else {
-          startSpeaking();
-        }
-      });
-    }
-
-    if (btnBack10) {
-      btnBack10.addEventListener('click', function () {
-        seekToChar(charPos - 10 * CPS * speeds[speedIdx]);
-      });
-    }
-
-    if (btnFwd30) {
-      btnFwd30.addEventListener('click', function () {
-        seekToChar(charPos + 30 * CPS * speeds[speedIdx]);
-      });
-    }
-
-    if (btnPrev) {
-      btnPrev.addEventListener('click', function () {
-        if (pageType === 'article' && articles.length > 1) {
-          var prevArt = articles[(currentArtIdx - 1 + articles.length) % articles.length];
-          window.location.href = 'bai-viet.html?id=' + encodeURIComponent(prevArt.id) + '&play=1';
-        } else {
-          loadArticleSpeech(currentArtIdx - 1, true);
-        }
-      });
-    }
-
-    if (btnNext) {
-      btnNext.addEventListener('click', function () {
-        if (pageType === 'article' && articles.length > 1) {
-          var nextArt = articles[(currentArtIdx + 1) % articles.length];
-          window.location.href = 'bai-viet.html?id=' + encodeURIComponent(nextArt.id) + '&play=1';
-        } else {
-          loadArticleSpeech(currentArtIdx + 1, true);
-        }
-      });
-    }
-
-    if (seekSlider) {
-      seekSlider.addEventListener('change', function () {
-        seekToChar(parseFloat(seekSlider.value));
-      });
-    }
-
-    if (btnSpeed) {
-      btnSpeed.addEventListener('click', function () {
-        speedIdx = (speedIdx + 1) % speeds.length;
-        btnSpeed.textContent = speeds[speedIdx] + 'x';
-        paintProgress();
-        if (isPlaying) startSpeaking();
-        if (window.showNhipNgayToast) {
-          window.showNhipNgayToast('Tốc độ đọc: ' + speeds[speedIdx] + 'x');
-        }
-      });
-    }
-
-    if (volumeSlider) {
-      volumeSlider.addEventListener('change', function () {
-        volume = parseFloat(volumeSlider.value);
-        isMuted = volume === 0;
-        if (btnMute) btnMute.textContent = isMuted ? 'Tắt tiếng' : 'Âm lượng';
-        if (isPlaying) startSpeaking();
-      });
-    }
-
-    if (btnMute) {
-      btnMute.addEventListener('click', function () {
-        isMuted = !isMuted;
-        btnMute.textContent = isMuted ? 'Tắt tiếng' : 'Âm lượng';
-        if (isPlaying) startSpeaking();
-      });
-    }
-
-    if (btnAutoNext) {
-      btnAutoNext.addEventListener('click', function () {
-        autoNext = !autoNext;
-        btnAutoNext.classList.toggle('is-active', autoNext);
-        btnAutoNext.setAttribute('aria-pressed', String(autoNext));
-        if (window.showNhipNgayToast) {
-          window.showNhipNgayToast(autoNext ? 'Đã bật tự chuyển bài tiếp theo' : 'Đã tắt tự chuyển bài');
-        }
-      });
-    }
-
-    if (btnShare) {
-      btnShare.addEventListener('click', function () {
-        var shareUrl = window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareUrl).then(function () {
-            if (window.showNhipNgayToast) window.showNhipNgayToast('Đã sao chép liên kết bài đọc!');
-          }).catch(function () {
-            if (window.showNhipNgayToast) window.showNhipNgayToast('Liên kết: ' + shareUrl);
-          });
-        }
-      });
-    }
-
-    if (btnToggle) {
-      btnToggle.addEventListener('click', function () {
-        stopSpeaking();
-        closePlayer();
-      });
-    }
-
-    if (btnReopen) {
-      btnReopen.addEventListener('click', openPlayer);
-    }
-
-    /* Nút "Nghe ngay" ở Bản tin 24 giờ trên Trang chủ */
-    if (btnPlayBulletin) {
-      btnPlayBulletin.addEventListener('click', function () {
-        loadBulletin24h(true);
-      });
-    }
-
-    /* Nút "Nghe bản tin Podcast" ngay trong bài viết */
-    if (btnListenArticle) {
-      btnListenArticle.addEventListener('click', function () {
-        if (isPlaying) {
-          stopSpeaking();
-        } else {
-          startSpeaking();
-        }
-      });
-    }
-
-    /* Dừng giọng đọc khi rời trang */
-    window.addEventListener('beforeunload', stopSpeaking);
-
-    /* Tự phát khi chuyển từ bài trước sang (?play=1) */
-    if (new URLSearchParams(window.location.search).get('play') === '1') {
-      startSpeaking();
-    }
-  });
-})();
+  audio.volume = parseFloat($('p-volume').value);
+  loadEpisode(index, false);
+});
