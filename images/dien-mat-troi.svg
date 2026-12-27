@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Điện mặt trời và một tương lai xanh hơn">
+  <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky7)"/>
+  <!-- Bright sun -->
+  <circle cx="635" cy="108" r="46" fill="#facc15"/>
+  <circle cx="635" cy="108" r="64" fill="#fde047" opacity="0.3"/>
+  <!-- Green rolling hills -->
+  <path d="M0 325 Q220 265 440 315 T800 295 V500 H0 Z" fill="#4ade80"/>
+  <path d="M0 365 Q280 320 560 365 T800 350 V500 H0 Z" fill="#22c55e"/>
+  <!-- Solar panels array -->
+  <polygon points="105,390 155,275 375,275 335,390" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="4"/>
+  <line x1="130" y1="332" x2="355" y2="332" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="210" y1="275" x2="170" y2="390" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="290" y1="275" x2="250" y2="390" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="215" y="390" width="18" height="44" fill="#475569"/>
+
+  <polygon points="415,390 465,275 685,275 645,390" fill="#1e3a8a" stroke="#e2e8f0" stroke-width="4"/>
+  <line x1="440" y1="332" x2="665" y2="332" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="520" y1="275" x2="480" y2="390" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="600" y1="275" x2="560" y2="390" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="525" y="390" width="18" height="44" fill="#475569"/>
+</svg>

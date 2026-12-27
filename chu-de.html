@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khám phá các chủ đề trong tin tức trên báo điện tử Nhịp Ngày: Thời sự, Kinh tế, Công nghệ, Giáo dục, Văn hóa, Thể thao, Môi trường và Sách.">
+  <title>Chủ đề trong tin tức — Nhịp Ngày</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="topics">
+  <a href="#main-content" class="skip-link">Chuyển đến danh sách chủ đề</a>
+
+  <!-- ==================== ĐẦU TRANG (Khớp component Đầu trang Figma) ==================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Nhịp Ngày - Trang chủ">
+        <span class="brand-top">NHỊP</span>
+        <span class="brand-bottom">NGÀY</span>
+      </a>
+
+      <div class="header-body">
+        <div class="header-top-row">
+          <p class="site-tagline">Tin tức mỗi ngày</p>
+          <nav class="utility-nav" aria-label="Điều hướng tiện ích">
+            <a href="index.html#toa-soan">Giới thiệu</a>
+            <a href="index.html#ban-tin-hang-ngay">Bản tin</a>
+            <a href="index.html#toa-soan">Liên hệ</a>
+          </nav>
+        </div>
+
+        <div class="header-bottom-row">
+          <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở menu">
+            <span></span><span></span><span></span>
+          </button>
+
+          <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
+            <ul>
+              <li><a href="index.html" data-nav="home">Trang chủ</a></li>
+              <li><a href="chu-de.html" data-nav="topics" class="is-active" aria-current="page">Chủ đề</a></li>
+            </ul>
+          </nav>
+
+          <form class="header-search" action="tim-kiem.html" method="get" role="search">
+            <label for="header-search-input" class="sr-only">Tìm kiếm bài viết</label>
+            <input id="header-search-input" name="q" type="search" placeholder="Tìm kiếm..." size="27" autocomplete="off">
+            <button type="submit" aria-label="Tìm kiếm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CHỦ ĐỀ NÓNG ==================== -->
+  <nav class="hot-topics-bar" aria-label="Chủ đề nóng">
+    <div class="container hot-topics-inner">
+      <span class="hot-badge">CHỦ ĐỀ NÓNG</span>
+      <ul class="hot-topics-list">
+        <li><a href="chu-de-nong.html?topic=tet" data-hot="tet">Tết</a></li>
+        <li><a href="chu-de-nong.html?topic=cong-nghe" data-hot="cong-nghe">Công nghệ</a></li>
+        <li><a href="chu-de-nong.html?topic=van-hoa" data-hot="van-hoa">Văn hóa</a></li>
+        <li><a href="chu-de-nong.html?topic=sach" data-hot="sach">Sách</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== NỘI DUNG TRANG CHỦ ĐỀ (Frame 21:144 Figma) ==================== -->
+  <main id="main-content" class="topics-main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Đường dẫn vị trí">
+        <ol>
+          <li><a href="index.html">Trang chủ</a></li>
+          <li aria-current="page">Chủ đề</li>
+        </ol>
+      </nav>
+
+      <h1 class="topics-page-title">Chủ đề trong tin tức</h1>
+
+      <!-- Lưới chủ đề 4 cột x 2 hàng (8 Ô chủ đề giống hệt Figma) -->
+      <section aria-label="Danh sách 8 chủ đề tin tức">
+        <div class="topics-grid">
+          <a href="chuyen-muc.html?cat=thoi-su" class="topic-tile">
+            <img src="images/nha-kinh.jpg" alt="Chủ đề Thời sự" loading="eager">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Thời sự</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=kinh-te" class="topic-tile">
+            <img src="images/cua-hang.jpg" alt="Chủ đề Kinh tế" loading="eager">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Kinh tế</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=cong-nghe" class="topic-tile">
+            <img src="images/ban-lam-viec.jpg" alt="Chủ đề Công nghệ" loading="eager">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Công nghệ</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=giao-duc" class="topic-tile">
+            <img src="images/thu-vien.jpg" alt="Chủ đề Giáo dục" loading="eager">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Giáo dục</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=van-hoa" class="topic-tile">
+            <img src="images/le-hoi.jpg" alt="Chủ đề Văn hóa" loading="lazy">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Văn hóa</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=the-thao" class="topic-tile">
+            <img src="images/bong-da.jpg" alt="Chủ đề Thể thao" loading="lazy">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Thể thao</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=moi-truong" class="topic-tile">
+            <img src="images/dien-mat-troi.jpg" alt="Chủ đề Môi trường" loading="lazy">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Môi trường</span>
+          </a>
+
+          <a href="chuyen-muc.html?cat=sach" class="topic-tile">
+            <img src="images/thu-vien.jpg" alt="Chủ đề Sách" loading="lazy">
+            <span class="topic-tile-overlay" aria-hidden="true"></span>
+            <span class="topic-tile-label">Sách</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== CHÂN TRANG ==================== -->
+  <footer class="site-footer" id="toa-soan">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo brand-logo--footer" aria-label="Nhịp Ngày - Trang chủ">
+            <span class="brand-top">NHỊP</span>
+            <span class="brand-bottom">NGÀY</span>
+          </a>
+          <p class="footer-tagline">Tin tức mỗi ngày, ngắn gọn để đọc và nghe.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Chuyên mục</h3>
+          <ul>
+            <li><a href="chuyen-muc.html?cat=thoi-su">Thời sự</a></li>
+            <li><a href="chuyen-muc.html?cat=kinh-te">Kinh tế</a></li>
+            <li><a href="chuyen-muc.html?cat=cong-nghe">Công nghệ</a></li>
+            <li><a href="chuyen-muc.html?cat=giao-duc">Giáo dục</a></li>
+            <li><a href="chuyen-muc.html?cat=van-hoa">Văn hóa</a></li>
+            <li><a href="chuyen-muc.html?cat=the-thao">Thể thao</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Về chúng tôi</h3>
+          <ul>
+            <li><a href="index.html#toa-soan">Giới thiệu</a></li>
+            <li><a href="bai-viet.html?id=lop-hoc-cong-nghe">Sự kiện</a></li>
+            <li><a href="index.html#toa-soan">Tuyển cộng tác viên</a></li>
+            <li><a href="index.html#toa-soan">Liên hệ</a></li>
+            <li><a href="sitemap.html">Sơ đồ website</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Tòa soạn</h3>
+          <address class="footer-address">
+            <p>Tổng biên tập: Nguyễn Minh An</p>
+            <p>12 đường Hoa Sữa, Hà Nội</p>
+            <p><a href="tel:0900000000">0900 000 000</a></p>
+            <p><a href="mailto:toasoan@example.com">toasoan@example.com</a></p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nhịp Ngày. Trang báo minh họa, mọi thông tin đều là giả định.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Quay về đầu trang" title="Lên đầu trang">&uarr;</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

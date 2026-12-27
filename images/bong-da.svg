@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Đội bóng học đường vào chung kết sau loạt luân lưu">
+  <defs>
+    <linearGradient id="field6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="230" fill="#1e293b"/>
+  <!-- Stadium floodlights -->
+  <circle cx="140" cy="70" r="24" fill="#fef9c3" opacity="0.85"/>
+  <circle cx="660" cy="70" r="24" fill="#fef9c3" opacity="0.85"/>
+  <rect x="0" y="220" width="800" height="280" fill="url(#field6)"/>
+  <!-- Pitch stripes -->
+  <rect x="0" y="265" width="800" height="45" fill="#14532d" opacity="0.25"/>
+  <rect x="0" y="355" width="800" height="50" fill="#14532d" opacity="0.25"/>
+  <!-- Goal post -->
+  <rect x="225" y="132" width="350" height="145" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <line x1="275" y1="132" x2="275" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <line x1="325" y1="132" x2="325" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <line x1="375" y1="132" x2="375" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <line x1="425" y1="132" x2="425" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <line x1="475" y1="132" x2="475" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <line x1="525" y1="132" x2="525" y2="277" stroke="#ffffff" stroke-width="1.5" opacity="0.4"/>
+  <!-- Penalty arc & spot -->
+  <line x1="90" y1="277" x2="710" y2="277" stroke="#ffffff" stroke-width="4" opacity="0.85"/>
+  <circle cx="400" cy="390" r="7" fill="#ffffff"/>
+  <!-- Football -->
+  <circle cx="400" cy="368" r="38" fill="#ffffff" stroke="#1e2228" stroke-width="3"/>
+  <polygon points="400,348 416,360 410,378 390,378 384,360" fill="#1e2228"/>
+  <line x1="400" y1="348" x2="400" y2="330" stroke="#1e2228" stroke-width="2.5"/>
+  <line x1="416" y1="360" x2="435" y2="355" stroke="#1e2228" stroke-width="2.5"/>
+  <line x1="384" y1="360" x2="365" y2="355" stroke="#1e2228" stroke-width="2.5"/>
+  <line x1="410" y1="378" x2="422" y2="395" stroke="#1e2228" stroke-width="2.5"/>
+  <line x1="390" y1="378" x2="378" y2="395" stroke="#1e2228" stroke-width="2.5"/>
+</svg>

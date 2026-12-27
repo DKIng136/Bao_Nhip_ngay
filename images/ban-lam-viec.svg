@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lớp học công nghệ miễn phí giúp người lớn tuổi dùng điện thoại">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3efe6"/>
+      <stop offset="100%" stop-color="#dfe6ed"/>
+    </linearGradient>
+    <linearGradient id="screen1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1e2228"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <!-- Warm sunlight window -->
+  <rect x="40" y="36" width="230" height="190" rx="8" fill="#ffffff" opacity="0.7"/>
+  <line x1="155" y1="36" x2="155" y2="226" stroke="#d0d7de" stroke-width="5"/>
+  <line x1="40" y1="131" x2="270" y2="131" stroke="#d0d7de" stroke-width="5"/>
+  <!-- Wooden desk -->
+  <rect x="0" y="340" width="800" height="160" fill="#c79b6d"/>
+  <rect x="0" y="340" width="800" height="14" fill="#b18354"/>
+  <!-- Coffee cup -->
+  <rect x="110" y="295" width="52" height="55" rx="6" fill="#ffffff"/>
+  <path d="M162 308 C182 308, 182 338, 162 338" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <path d="M126 282 Q132 268 126 258 M142 282 Q148 268 142 258" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <!-- Notebook & glasses -->
+  <rect x="520" y="362" width="180" height="96" rx="6" fill="#fffdf7" stroke="#d6cfc2" stroke-width="2"/>
+  <line x1="540" y1="390" x2="680" y2="390" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="540" y1="412" x2="660" y2="412" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="540" y1="434" x2="640" y2="434" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="575" cy="336" r="18" fill="none" stroke="#334155" stroke-width="4"/>
+  <circle cx="622" cy="336" r="18" fill="none" stroke="#334155" stroke-width="4"/>
+  <line x1="593" y1="336" x2="604" y2="336" stroke="#334155" stroke-width="4"/>
+  <!-- Smartphone held prominently -->
+  <rect x="305" y="102" width="190" height="315" rx="26" fill="#1e2228"/>
+  <rect x="317" y="122" width="166" height="275" rx="14" fill="url(#screen1)"/>
+  <!-- Video call UI on screen -->
+  <circle cx="400" cy="208" r="34" fill="#e2e8f0"/>
+  <circle cx="400" cy="196" r="13" fill="#475569"/>
+  <path d="M376 234 C378 216, 422 216, 424 234" fill="#475569"/>
+  <rect x="342" y="264" width="116" height="12" rx="6" fill="#94a3b8" opacity="0.6"/>
+  <rect x="362" y="286" width="76" height="9" rx="4" fill="#94a3b8" opacity="0.4"/>
+  <!-- Green call & Red end buttons -->
+  <circle cx="365" cy="348" r="18" fill="#16a34a"/>
+  <circle cx="435" cy="348" r="18" fill="#c62828"/>
+  <!-- Floating security badge -->
+  <rect x="520" y="128" width="215" height="84" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="556" cy="170" r="20" fill="#fee2e2"/>
+  <path d="M556 158 L567 163 V172 C567 178 562 183 556 185 C550 183 545 178 545 172 V163 Z" fill="#c62828"/>
+  <rect x="588" y="156" width="122" height="11" rx="5" fill="#1e2228"/>
+  <rect x="588" y="176" width="90" height="8" rx="4" fill="#94a3b8"/>
+</svg>

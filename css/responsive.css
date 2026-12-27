@@ -1,0 +1,235 @@
+/* ==========================================================================
+   NHỊP NGÀY — CSS3 Media Queries (Responsive Design — Chương 3, Mục 3.3.4)
+   Đảm bảo hiển thị tốt trên Desktop, Tablet và Mobile, không cuộn ngang.
+   ========================================================================== */
+
+/* Tablet lớn & Laptop nhỏ (<= 1024px) */
+@media screen and (max-width: 1024px) {
+  .home-top-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .featured-column {
+    grid-column: span 8;
+  }
+
+  .quick-news-box {
+    grid-column: span 4;
+  }
+
+  .sidebar-column {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .event-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    background: var(--color-surface-muted);
+  }
+
+  .dark-band-layout {
+    gap: 24px;
+  }
+
+  .spotlight-article {
+    grid-column: span 6;
+  }
+
+  .latest-updates {
+    grid-column: span 6;
+    padding-left: 24px;
+  }
+
+  .podcast-inner {
+    grid-template-columns: 1fr 1.3fr;
+  }
+
+  .podcast-extras {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  body.has-sticky-player .site-footer {
+    padding-bottom: 168px;
+  }
+}
+
+/* Tablet nhỏ (<= 820px) */
+@media screen and (max-width: 820px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-top-row {
+    flex-wrap: wrap;
+  }
+
+  .header-bottom-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    display: none;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .primary-nav a {
+    padding: 10px 12px;
+  }
+
+  .header-search {
+    flex: 1;
+    width: auto;
+    min-width: 200px;
+  }
+
+  .featured-column,
+  .quick-news-box {
+    grid-column: span 12;
+  }
+
+  .sidebar-column {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-article,
+  .latest-updates {
+    grid-column: span 12;
+  }
+
+  .latest-updates {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-left: 0;
+    padding-top: 24px;
+  }
+
+  .three-col-grid,
+  .sitemap-grid,
+  .topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Điện thoại di động (<= 600px) */
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-top,
+  .brand-bottom {
+    font-size: 1.45rem;
+  }
+
+  .utility-nav {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-date {
+    display: none;
+  }
+
+  .featured-grid,
+  .three-col-grid,
+  .sitemap-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topics-page-title {
+    font-size: 1.75rem;
+    margin-bottom: 24px;
+  }
+
+  .topics-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .spotlight-title,
+  .article-title,
+  .category-title {
+    font-size: 1.55rem;
+  }
+
+  .page-search-row {
+    flex-direction: column;
+  }
+
+  .podcast-inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .podcast-brand {
+    display: none;
+  }
+
+  .p-volume {
+    display: none;
+  }
+
+  body.has-sticky-player .site-footer {
+    padding-bottom: 215px;
+  }
+
+  body.has-sticky-player .back-to-top {
+    bottom: 196px;
+  }
+}
+
+/* Chế độ in ấn (CSS3 Media Type: print — Bảng 3.10) */
+@media print {
+  .site-header,
+  .hot-topics-bar,
+  .podcast-player,
+  .podcast-reopen-btn,
+  .back-to-top,
+  .btn-listen-inline,
+  .related-section {
+    display: none !important;
+  }
+
+  body {
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .article-container {
+    max-width: 100%;
+    margin: 0;
+  }
+}
