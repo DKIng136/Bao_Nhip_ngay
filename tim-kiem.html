@@ -14,9 +14,9 @@
   <!-- ==================== ĐẦU TRANG ==================== -->
   <header class="dau-trang">
     <div class="khung-chua noi-dung-dau-trang">
-      <div class="logo">
+      <a href="index.html" class="logo" aria-label="Nhịp Ngày — Trang chủ">
         <img src="images/logo-nhip-ngay.png" alt="Nhịp Ngày">
-      </div>
+      </a>
 
       <div class="than-dau-trang">
         <div class="hang-tren-dau-trang">
@@ -54,9 +54,9 @@
   <div class="menu-dien-thoai" id="menu-dien-thoai" aria-hidden="true">
     <div class="bang-menu-dien-thoai">
       <div class="dau-menu-dien-thoai">
-        <div class="logo-menu-dien-thoai">
+        <a href="index.html" class="logo-menu-dien-thoai" aria-label="Nhịp Ngày — Trang chủ">
           <img src="images/logo-nhip-ngay.png" alt="Nhịp Ngày">
-        </div>
+        </a>
         <button type="button" class="nut-dong-menu" id="nut-dong-menu" aria-label="Đóng menu">&times;</button>
       </div>
       <nav class="ds-menu-dien-thoai">
@@ -72,8 +72,8 @@
       <span class="nhan-chu-de-nong">CHỦ ĐỀ NÓNG</span>
       <div class="ds-chu-de-nong">
         <a href="chuyen-muc.html?chu-de=cong-nghe">Công nghệ</a>
-        <a href="tim-kiem.html?q=V%C4%83n%20h%C3%B3a">Văn hóa</a>
-        <a href="tim-kiem.html?q=s%C3%A1ch">Sách</a>
+        <a href="chuyen-muc.html?chu-de=van-hoa">Văn hóa</a>
+        <a href="chuyen-muc.html?chu-de=sach">Sách</a>
       </div>
     </div>
   </nav>
@@ -107,9 +107,9 @@
   <footer class="chan-trang" id="chan-trang">
     <div class="khung-chua luoi-chan-trang">
       <div class="cot-logo-chan-trang">
-        <div class="logo logo-chan-trang">
+        <a href="index.html" class="logo logo-chan-trang" aria-label="Nhịp Ngày — Trang chủ">
           <img src="images/logo-nhip-ngay.png" alt="Nhịp Ngày">
-        </div>
+        </a>
         <p class="khau-hieu-chan-trang">Tin tức mỗi ngày, dễ đọc và nghe.</p>
         <p class="giay-phep">Số giấy phép: 1818/GP-BTTTT<br>do Bộ Thông tin và Truyền thông<br>cấp ngày 19/01/2021</p>
         <p class="ban-quyen">&copy; 2026 Toàn bộ bản quyền thuộc Nhịp Ngày</p>
@@ -150,6 +150,13 @@
       </div>
     </div>
   </footer>
+
+  <!-- Nút quay lại đầu trang -->
+  <button type="button" class="nut-len-dau-trang" id="nut-len-dau-trang" aria-label="Quay lại đầu trang">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <script src="js/du-lieu-bai-viet.js"></script>
   <script src="js/main.js"></script>

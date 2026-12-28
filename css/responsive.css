@@ -18,7 +18,11 @@
 
   .luoi-tin-nong {
     grid-template-columns: 1.3fr 1fr;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  .cot-tin-nong-khac {
+    padding-left: 24px;
   }
 
   .tieu-de-tin-nong {
@@ -103,6 +107,10 @@
   body.co-trinh-phat .chan-trang {
     padding-bottom: 168px;
   }
+
+  body.co-trinh-phat .nut-len-dau-trang {
+    bottom: 152px;
+  }
 }
 
 /* Điện thoại di động (<= 640px — khớp trực tiếp bản thiết kế 390px trong Figma) */
@@ -185,6 +193,13 @@
   .luoi-tin-nong {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .cot-tin-nong-khac {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding-top: 24px;
   }
 
   .tieu-de-tin-nong {
@@ -343,5 +358,16 @@
 
   body.co-trinh-phat .chan-trang {
     padding-bottom: 175px;
+  }
+
+  .nut-len-dau-trang {
+    width: 48px;
+    height: 48px;
+    right: 16px;
+    bottom: 20px;
+  }
+
+  body.co-trinh-phat .nut-len-dau-trang {
+    bottom: 168px;
   }
 }

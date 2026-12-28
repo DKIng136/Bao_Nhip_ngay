@@ -139,7 +139,10 @@ ul {
   border-bottom: 3px solid transparent;
 }
 
-.menu-chinh a:hover,
+.menu-chinh a:hover {
+  border-bottom-color: #8c92a0;
+}
+
 .menu-chinh a.dang-chon {
   border-bottom-color: var(--mau-do-logo);
 }
@@ -242,17 +245,24 @@ ul {
 .ds-menu-dien-thoai {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
 
 .ds-menu-dien-thoai a {
-  padding: 16px 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
-  border-bottom: 1px solid #303542;
+  color: #ffffff;
+  padding-bottom: 6px;
+  border-bottom: 3px solid transparent;
+}
+
+.ds-menu-dien-thoai a:hover {
+  border-bottom-color: #8c92a0;
 }
 
 .ds-menu-dien-thoai a.dang-chon {
-  color: var(--mau-do-logo);
+  border-bottom-color: var(--mau-do-logo);
 }
 
 /* ==================== 2. THANH CHỦ ĐỀ NÓNG ==================== */
@@ -305,7 +315,7 @@ ul {
 .luoi-tin-nong {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  gap: 56px;
+  gap: 40px;
   align-items: center;
 }
 
@@ -353,6 +363,11 @@ ul {
 
 .nut-do:hover {
   background: #a3191e;
+}
+
+.cot-tin-nong-khac {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: 40px;
 }
 
 .tieu-de-tin-nong-khac {
@@ -744,6 +759,11 @@ ul {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: background 0.25s;
+}
+
+.o-chu-de:hover {
+  background: #8f171c;
 }
 
 .o-chu-de img {
@@ -1014,4 +1034,37 @@ ul {
 
 .am-luong-podcast input {
   width: 72px;
+}
+
+/* ==================== 11. NÚT QUAY LẠI ĐẦU TRANG ==================== */
+.nut-len-dau-trang {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 58px;
+  height: 58px;
+  background: #000000;
+  color: #ffffff;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 750;
+  opacity: 0;
+  pointer-events: none;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.nut-len-dau-trang.hien-len {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nut-len-dau-trang:hover {
+  background: var(--mau-do);
+}
+
+body.co-trinh-phat .nut-len-dau-trang {
+  bottom: 108px;
 }

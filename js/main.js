@@ -37,6 +37,17 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
+  // Nút quay lại đầu trang: cuộn xuống > 250px thì hiện, bấm vào sẽ cuộn mượt lên đầu
+  const nutLenDau = document.getElementById('nut-len-dau-trang');
+  if (nutLenDau) {
+    window.addEventListener('scroll', () => {
+      nutLenDau.classList.toggle('hien-len', window.scrollY > 250);
+    });
+    nutLenDau.onclick = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+
   const thamSo = new URLSearchParams(window.location.search);
 
   // 2. Trang Tìm kiếm: lọc bài theo từ khóa ?q= (đơn giản, dùng chung dữ liệu bài viết)
