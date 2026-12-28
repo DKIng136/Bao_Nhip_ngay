@@ -32,8 +32,8 @@ body {
   background: #ffffff;
 }
 
-body.co-trinh-phat {
-  padding-bottom: 96px;
+body.co-trinh-phat .chan-trang {
+  padding-bottom: 120px;
 }
 
 img {
@@ -78,21 +78,13 @@ ul {
 
 .logo {
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  line-height: 0.96;
-  font-weight: 900;
+  align-items: center;
   flex-shrink: 0;
 }
 
-.logo-dong-tren {
-  font-size: 31px;
-  color: #ffffff;
-}
-
-.logo-dong-duoi {
-  font-size: 31px;
-  color: var(--mau-do-logo);
+.logo img {
+  height: 64px;
+  width: auto;
 }
 
 .than-dau-trang {
@@ -231,13 +223,9 @@ ul {
   margin-bottom: 18px;
 }
 
-.logo-menu-dien-thoai {
-  font-size: 22px;
-  font-weight: 900;
-}
-
-.logo-menu-dien-thoai span {
-  color: var(--mau-do-logo);
+.logo-menu-dien-thoai img {
+  height: 38px;
+  width: auto;
 }
 
 .nut-dong-menu {
@@ -817,9 +805,9 @@ ul {
   align-items: start;
 }
 
-.logo-chan-trang .logo-dong-tren,
-.logo-chan-trang .logo-dong-duoi {
-  font-size: 28px;
+.logo-chan-trang img {
+  height: 56px;
+  width: auto;
 }
 
 .khau-hieu-chan-trang {

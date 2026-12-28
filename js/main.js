@@ -39,29 +39,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const thamSo = new URLSearchParams(window.location.search);
 
-  // 2. Trang Tìm kiếm: lọc bài theo từ khóa ?q=
+  // 2. Trang Tìm kiếm: lọc bài theo từ khóa ?q= (đơn giản, dùng chung dữ liệu bài viết)
   const luoiKetQua = document.getElementById('luoi-ket-qua-tim-kiem');
-  if (luoiKetQua) {
+  if (luoiKetQua && typeof DANH_SACH_BAI_VIET !== 'undefined') {
     const tuKhoa = (thamSo.get('q') || '').trim();
-    const oTimDauTrang = document.getElementById('o-tim-dau-trang');
-    const oTimDienThoai = document.getElementById('o-tim-dien-thoai');
-    if (oTimDauTrang) oTimDauTrang.value = tuKhoa;
-    if (oTimDienThoai) oTimDienThoai.value = tuKhoa;
+    document.querySelectorAll('input[name="q"]').forEach((o) => (o.value = tuKhoa));
 
-    const tuKhoaThuong = tuKhoa.toLowerCase();
-    let soBaiHien = 0;
-    luoiKetQua.querySelectorAll('.the-bai-viet').forEach((theBai) => {
-      const khop = !tuKhoaThuong || theBai.textContent.toLowerCase().includes(tuKhoaThuong);
-      theBai.style.display = khop ? '' : 'none';
-      if (khop) soBaiHien++;
-    });
+    const ketQua = DANH_SACH_BAI_VIET.filter((bai) =>
+      (bai.tieuDe + ' ' + bai.chuDe).toLowerCase().includes(tuKhoa.toLowerCase())
+    );
 
-    const dongDem = document.getElementById('so-ket-qua-tim-kiem');
-    if (dongDem) {
-      dongDem.textContent = tuKhoa
-        ? 'Đang hiển thị ' + soBaiHien + ' bài viết liên quan đến "' + tuKhoa + '"'
-        : 'Đang hiển thị ' + soBaiHien + ' bài viết liên quan đến từ khóa';
-    }
+    luoiKetQua.innerHTML = ketQua.length
+      ? ketQua.map(taoTheBaiViet).join('')
+      : '<p>Không tìm thấy bài viết nào.</p>';
+
+    document.getElementById('so-ket-qua-tim-kiem').textContent =
+      'Tìm thấy ' + ketQua.length + ' bài viết' + (tuKhoa ? ' cho từ khóa "' + tuKhoa + '"' : '');
   }
 
   // 3. Trang Chuyên mục: lọc bài theo đúng ?chu-de=...

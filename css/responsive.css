@@ -1,34 +1,98 @@
 /* ==========================================================================
-   NHỊP NGÀY — Giao diện Tablet & Điện thoại (Khớp màn hình 390px trong Figma)
+   NHỊP NGÀY — Giao diện Cửa sổ thu nhỏ / Tablet & Điện thoại (Khớp Figma 390px)
    ========================================================================== */
 
-/* Tablet (<= 1024px) */
+/* Cửa sổ nửa màn hình / Tablet (<= 1024px): giữ nguyên bố cục desktop gọn gàng */
 @media screen and (max-width: 1024px) {
   .khung-chua {
     padding: 0 24px;
   }
 
+  .noi-dung-dau-trang {
+    gap: 20px;
+  }
+
+  .o-tim-kiem {
+    width: 200px;
+  }
+
+  .luoi-tin-nong {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+  }
+
+  .tieu-de-tin-nong {
+    font-size: 28px;
+  }
+
   .bo-cuc-trang-chu {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 32px 24px;
   }
 
   .cot-ben-phai {
-    border-left: 0;
-    padding-left: 0;
+    padding-left: 24px;
+  }
+
+  .luoi-2-cot,
+  .luoi-3-cot {
+    gap: 22px 18px;
   }
 
   .luoi-chu-de {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .o-chu-de {
+    height: 128px;
+  }
+
+  .o-chu-de span {
+    font-size: 20px;
+  }
+
+  .luoi-chan-trang {
+    grid-template-columns: 1.3fr 0.9fr 1.2fr auto;
+    gap: 20px;
+  }
+
+  .noi-dung-podcast {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+
+  .am-luong-podcast input {
+    width: 56px;
+  }
+}
+
+/* Cửa sổ hẹp (<= 820px): giữ đầu trang desktop, co chân trang và podcast hợp lý */
+@media screen and (max-width: 820px) {
+  .khung-chua {
+    padding: 0 20px;
+  }
+
+  .bo-cuc-trang-chu {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 28px 20px;
+  }
+
+  .cot-ben-phai {
+    padding-left: 20px;
+  }
+
+  .hop-tin-nhanh,
+  .hop-ban-tin {
+    padding: 16px;
   }
 
   .luoi-chan-trang {
     grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 
   .noi-dung-podcast {
-    grid-template-columns: 1fr 1.3fr;
+    grid-template-columns: 1fr 1.25fr;
   }
 
   .ben-phai-podcast {
@@ -36,38 +100,34 @@
     justify-content: center;
   }
 
-  body.co-trinh-phat {
-    padding-bottom: 145px;
+  body.co-trinh-phat .chan-trang {
+    padding-bottom: 168px;
   }
 }
 
-/* Điện thoại di động (<= 768px — khớp trực tiếp bản thiết kế 390px trong Figma) */
-@media screen and (max-width: 768px) {
+/* Điện thoại di động (<= 640px — khớp trực tiếp bản thiết kế 390px trong Figma) */
+@media screen and (max-width: 640px) {
   .khung-chua {
     padding: 0 20px;
   }
 
   /* 1. Đầu trang di động (ĐT Đầu trang) */
   .noi-dung-dau-trang {
+    position: relative;
     flex-direction: column;
     gap: 10px;
     padding-top: 12px;
     padding-bottom: 12px;
   }
 
-  .noi-dung-dau-trang {
-    position: relative;
-  }
-
-  .logo-dong-tren,
-  .logo-dong-duoi {
-    font-size: 20px;
+  .logo img {
+    height: 42px;
   }
 
   .hang-tren-dau-trang {
     position: absolute;
-    top: 16px;
-    left: 88px;
+    top: 22px;
+    left: 90px;
   }
 
   .khau-hieu {
@@ -159,6 +219,8 @@
   .cot-ben-phai {
     order: 3;
     width: 100%;
+    border-left: 0;
+    padding-left: 0;
   }
 
   .khung-xem-them {
@@ -176,6 +238,11 @@
   .hop-tin-nhanh {
     text-align: left;
     border-top: 0;
+    padding: 22px 20px;
+  }
+
+  .hop-ban-tin {
+    padding: 24px;
   }
 
   .ds-tin-nhanh li {
@@ -274,7 +341,7 @@
     padding: 0 4px;
   }
 
-  body.co-trinh-phat {
-    padding-bottom: 155px;
+  body.co-trinh-phat .chan-trang {
+    padding-bottom: 175px;
   }
 }
