@@ -10,7 +10,9 @@ function taoTheBaiViet(bai) {
   return (
     '<article class="the-bai-viet">' +
       '<a href="bai-viet.html?ma=' + bai.ma + '">' +
-        '<img src="' + bai.anh + '" alt="' + bai.tieuDe + '">' +
+        '<div class="khung-anh">' +
+          '<img src="' + bai.anh + '" alt="' + bai.tieuDe + '">' +
+        '</div>' +
         '<span class="chuyen-muc-the">' + bai.chuDe.toUpperCase() + '</span>' +
         '<h3>' + bai.tieuDe + '</h3>' +
         '<time class="ngay-dang-the">' + bai.ngayDang + '</time>' +

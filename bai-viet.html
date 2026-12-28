@@ -140,7 +140,9 @@
         <div class="luoi-3-cot" id="luoi-doc-tiep">
           <article class="the-bai-viet">
             <a href="bai-viet.html?ma=ho-kinh-doanh-truc-tuyen">
-              <img src="images/cua-hang.jpg" alt="Hộ kinh doanh nhỏ chuyển sang bán hàng trực tuyến trước Tết">
+              <div class="khung-anh">
+                <img src="images/cua-hang.jpg" alt="Hộ kinh doanh nhỏ chuyển sang bán hàng trực tuyến trước Tết">
+              </div>
               <span class="chuyen-muc-the">KINH TẾ</span>
               <h3>Hộ kinh doanh nhỏ chuyển sang bán hàng trực tuyến trước Tết</h3>
               <time class="ngay-dang-the">20/12/2026</time>
@@ -149,7 +151,9 @@
 
           <article class="the-bai-viet">
             <a href="bai-viet.html?ma=doi-bong-hoc-duong">
-              <img src="images/bong-da.jpg" alt="Đội bóng học đường vào chung kết sau loạt luân lưu">
+              <div class="khung-anh">
+                <img src="images/bong-da.jpg" alt="Đội bóng học đường vào chung kết sau loạt luân lưu">
+              </div>
               <span class="chuyen-muc-the">THỂ THAO</span>
               <h3>Đội bóng học đường vào chung kết sau loạt luân lưu</h3>
               <time class="ngay-dang-the">20/12/2026</time>
@@ -158,12 +162,18 @@
 
           <article class="the-bai-viet">
             <a href="bai-viet.html?ma=dien-mat-troi">
-              <img src="images/dien-mat-troi.jpg" alt="Điện mặt trời và một tương lai xanh hơn">
+              <div class="khung-anh">
+                <img src="images/dien-mat-troi.jpg" alt="Điện mặt trời và một tương lai xanh hơn">
+              </div>
               <span class="chuyen-muc-the">MÔI TRƯỜNG</span>
               <h3>Điện mặt trời và một tương lai xanh hơn</h3>
               <time class="ngay-dang-the">20/12/2026</time>
             </a>
           </article>
+        </div>
+
+        <div class="khung-xem-them">
+          <button type="button" class="nut-den">Xem thêm</button>
         </div>
       </section>
     </div>
@@ -230,7 +240,7 @@
           <strong class="tieu-de-podcast" id="tieu-de-podcast">Lớp học công nghệ miễn phí…</strong>
           <span class="tap-tiep-theo" id="tap-tiep-theo">Tiếp theo: Phủ xanh mái nhà</span>
         </div>
-        <button type="button" class="nut-podcast nut-vien nut-tu-chuyen-dt">Tự chuyển</button>
+        <button type="button" class="nut-podcast nut-vien nut-tu-chuyen-dt dang-bat" id="nut-tu-chuyen-dt" aria-pressed="true">Tự chuyển</button>
       </div>
 
       <!-- Cụm nút phát & thanh tiến trình -->
@@ -261,7 +271,7 @@
           <input type="range" id="thanh-am-luong" min="0" max="1" step="0.05" value="0.85" aria-label="Âm lượng">
         </div>
         <button type="button" class="nut-podcast nut-vuong" id="nut-toc-do">1x</button>
-        <button type="button" class="nut-podcast nut-vien">Tự chuyển</button>
+        <button type="button" class="nut-podcast nut-vien dang-bat" id="nut-tu-chuyen" aria-pressed="true">Tự chuyển</button>
         <button type="button" class="nut-podcast nut-vuong" aria-label="Chia sẻ">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 18 8a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
         </button>

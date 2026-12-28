@@ -446,11 +446,20 @@ ul {
 }
 
 /* Thẻ bài viết dùng chung */
+.khung-anh {
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
 .the-bai-viet img {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.the-bai-viet a:hover img {
+  transform: scale(1.06);
 }
 
 .chuyen-muc-the {
@@ -745,6 +754,10 @@ ul {
   padding-top: 12px;
 }
 
+.muc-doc-tiep .khung-xem-them {
+  margin-top: 32px;
+}
+
 /* ==================== 7. TRANG CHỦ ĐỀ (4x2 Ô CHỦ ĐỀ) ==================== */
 .luoi-chu-de {
   display: grid;
@@ -774,6 +787,11 @@ ul {
   height: 100%;
   object-fit: cover;
   opacity: 0.48;
+  transition: transform 0.3s ease;
+}
+
+.o-chu-de:hover img {
+  transform: scale(1.06);
 }
 
 .o-chu-de span {
@@ -993,6 +1011,12 @@ ul {
   background: transparent;
   border-color: #555c6b;
   font-weight: 500;
+}
+
+.nut-vien.dang-bat {
+  background: var(--mau-do);
+  border-color: var(--mau-do);
+  color: #ffffff;
 }
 
 .nut-toc-do-dt,
