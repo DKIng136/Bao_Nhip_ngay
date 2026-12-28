@@ -59,7 +59,8 @@ ul {
 .khung-chua {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
 /* ==================== 1. ĐẦU TRANG ==================== */
@@ -339,7 +340,7 @@ ul {
 }
 
 .tieu-de-tin-nong a:hover {
-  text-decoration: underline;
+  color: #ff6b70;
 }
 
 .mo-ta-tin-nong {
@@ -404,7 +405,7 @@ ul {
 }
 
 .tin-nho:hover h3 {
-  text-decoration: underline;
+  color: #ff6b70;
 }
 
 .tin-nho time {
@@ -875,21 +876,16 @@ ul {
 .nut-mang-xa-hoi {
   width: 52px;
   height: 52px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   border-radius: 6px;
+  overflow: hidden;
 }
 
-.nut-mang-xa-hoi svg {
-  width: 28px;
-  height: 28px;
+.nut-mang-xa-hoi img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
-.nut-facebook { background: #1877f2; }
-.nut-x        { background: #000000; border: 1px solid #333333; }
-.nut-tiktok   { background: #000000; border: 1px solid #333333; }
-.nut-youtube  { background: #ff0000; }
 
 /* ==================== 10. TRÌNH PHÁT PODCAST CỐ ĐỊNH ==================== */
 .thanh-podcast {
@@ -928,6 +924,7 @@ ul {
 }
 
 .chu-podcast {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -972,6 +969,8 @@ ul {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -997,7 +996,8 @@ ul {
 }
 
 .nut-toc-do-dt,
-.nut-chia-se-dt {
+.nut-chia-se-dt,
+.nut-tu-chuyen-dt {
   display: none;
 }
 

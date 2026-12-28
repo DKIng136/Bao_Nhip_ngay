@@ -5,7 +5,8 @@
 /* Cửa sổ nửa màn hình / Tablet (<= 1024px): giữ nguyên bố cục desktop gọn gàng */
 @media screen and (max-width: 1024px) {
   .khung-chua {
-    padding: 0 24px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .noi-dung-dau-trang {
@@ -73,7 +74,8 @@
 /* Cửa sổ hẹp (<= 820px): giữ đầu trang desktop, co chân trang và podcast hợp lý */
 @media screen and (max-width: 820px) {
   .khung-chua {
-    padding: 0 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .bo-cuc-trang-chu {
@@ -97,6 +99,9 @@
 
   .noi-dung-podcast {
     grid-template-columns: 1fr 1.25fr;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    row-gap: 12px;
   }
 
   .ben-phai-podcast {
@@ -116,7 +121,8 @@
 /* Điện thoại di động (<= 640px — khớp trực tiếp bản thiết kế 390px trong Figma) */
 @media screen and (max-width: 640px) {
   .khung-chua {
-    padding: 0 20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   /* 1. Đầu trang di động (ĐT Đầu trang) */
@@ -160,9 +166,20 @@
     flex: 1;
     width: auto;
     border-bottom: 0;
+    background: transparent;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .o-tim-kiem input {
     background: #2b2f3a;
     border-radius: 3px;
-    padding: 2px 6px 2px 10px;
+    padding: 8px 12px;
+    height: 36px;
+  }
+
+  .o-tim-kiem button {
+    padding: 6px;
   }
 
   /* 2. Thanh Chủ đề nóng di động */
@@ -198,8 +215,17 @@
   .cot-tin-nong-khac {
     border-left: 0;
     padding-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    padding-top: 24px;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .tieu-de-tin-nong-khac {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .tin-nho {
+    padding: 10px 0;
   }
 
   .tieu-de-tin-nong {
@@ -249,19 +275,33 @@
     gap: 24px;
   }
 
-  /* Tin nhanh trên di động căn trái khớp Figma */
+  /* Tin nhanh trên di động căn trái khớp Figma, bỏ đường kẻ ngăn giữa các khối cột phải */
+  .cot-ben-phai .duong-ke-ngang {
+    display: none;
+  }
+
   .hop-tin-nhanh {
     text-align: left;
     border-top: 0;
-    padding: 22px 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .tieu-de-tin-nhanh {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .hop-su-kien {
+    margin-bottom: 24px;
   }
 
   .hop-ban-tin {
-    padding: 24px;
+    padding: 20px;
   }
 
   .ds-tin-nhanh li {
-    padding: 9px 0;
+    padding: 8px 0;
   }
 
   .nut-den {
@@ -278,7 +318,11 @@
 
   .thanh-tac-gia {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+    border-top: 0;
+    border-bottom: 0;
+    padding: 4px 0;
+    margin-bottom: 20px;
   }
 
   .noi-dung-bai-viet {
@@ -304,6 +348,17 @@
     display: flex;
   }
 
+  .o-tim-kiem-dien-thoai input {
+    min-width: 0;
+    height: 44px;
+  }
+
+  .o-tim-kiem-dien-thoai .nut-do {
+    height: 44px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
   /* 8. Chân trang di động xếp dọc + 4 icon MXH nằm ngang 1 hàng */
   .luoi-chan-trang {
     grid-template-columns: 1fr;
@@ -320,24 +375,23 @@
   /* 9. Trình phát Podcast di động (khớp frame ĐT Trình phát) */
   .noi-dung-podcast {
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding-top: 10px;
-    padding-bottom: 12px;
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 14px;
   }
 
   .anh-bia-podcast {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 
-  .tap-tiep-theo,
   .ben-phai-podcast {
     display: none;
   }
 
   .giua-podcast {
     flex-direction: column-reverse;
-    gap: 8px;
+    gap: 10px;
   }
 
   .cum-nut-podcast {
@@ -345,19 +399,35 @@
     gap: 6px;
   }
 
+  .nut-podcast {
+    padding: 0 10px;
+  }
+
+  .nut-vuong,
+  .nut-toc-do-dt,
+  .nut-chia-se-dt {
+    width: 34px;
+    padding: 0;
+  }
+
+  .nut-phat {
+    width: 52px;
+  }
+
   .nut-toc-do-dt,
   .nut-chia-se-dt {
     display: inline-flex;
   }
 
-  .nut-toc-do-dt {
-    background: transparent;
-    border: 0;
-    padding: 0 4px;
+  .nut-tu-chuyen-dt {
+    display: inline-flex;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   body.co-trinh-phat .chan-trang {
-    padding-bottom: 175px;
+    padding-bottom: 185px;
   }
 
   .nut-len-dau-trang {
@@ -368,6 +438,6 @@
   }
 
   body.co-trinh-phat .nut-len-dau-trang {
-    bottom: 168px;
+    bottom: 176px;
   }
 }
