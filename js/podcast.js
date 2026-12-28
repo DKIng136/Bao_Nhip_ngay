@@ -1,4 +1,4 @@
-/* JavaScript cơ bản cho Trình phát Podcast (lặp file giọng đọc đủ 5 phút) */
+// Điều khiển trình phát podcast lặp đủ 5 phút
 
 document.addEventListener('DOMContentLoaded', function () {
   const amThanh = document.getElementById('am-thanh-podcast');
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (nutTocDo) nutTocDo.onclick = doiTocDo;
   if (nutTocDoDt) nutTocDoDt.onclick = doiTocDo;
 
-  // Chức năng nút Tự chuyển (đồng bộ máy tính & điện thoại)
+  // Bật tắt nút tự chuyển bài
   const capNhatTuChuyen = () => {
     [nutTuChuyen, nutTuChuyenDt].forEach((nut) => {
       if (!nut) return;
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (nutTuChuyenDt) nutTuChuyenDt.onclick = batTatTuChuyen;
   capNhatTuChuyen();
 
-  // Nếu vừa tự chuyển từ bài trước sang thì tự phát tiếp
+  // Tự phát tiếp khi vừa chuyển từ bài trước sang
   if (sessionStorage.getItem('tuPhatTiep') === '1') {
     sessionStorage.removeItem('tuPhatTiep');
     amThanh.play().catch(() => {});

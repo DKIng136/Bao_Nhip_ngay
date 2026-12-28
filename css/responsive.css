@@ -1,8 +1,6 @@
-/* ==========================================================================
-   NHỊP NGÀY — Giao diện Cửa sổ thu nhỏ / Tablet & Điện thoại (Khớp Figma 390px)
-   ========================================================================== */
+/* CSS cho màn hình nhỏ và điện thoại */
 
-/* Cửa sổ nửa màn hình / Tablet (<= 1024px): giữ nguyên bố cục desktop gọn gàng */
+/* Màn hình tablet hoặc cửa sổ thu nhỏ */
 @media screen and (max-width: 1024px) {
   .khung-chua {
     padding-left: 24px;
@@ -71,7 +69,7 @@
   }
 }
 
-/* Cửa sổ hẹp (<= 820px): giữ đầu trang desktop, co chân trang và podcast hợp lý */
+/* Cửa sổ hẹp */
 @media screen and (max-width: 820px) {
   .khung-chua {
     padding-left: 20px;
@@ -118,14 +116,14 @@
   }
 }
 
-/* Điện thoại di động (<= 640px — khớp trực tiếp bản thiết kế 390px trong Figma) */
+/* Giao diện điện thoại */
 @media screen and (max-width: 640px) {
   .khung-chua {
     padding-left: 20px;
     padding-right: 20px;
   }
 
-  /* 1. Đầu trang di động (ĐT Đầu trang) */
+  /* Đầu trang */
   .noi-dung-dau-trang {
     position: relative;
     flex-direction: column;
@@ -182,7 +180,7 @@
     padding: 6px;
   }
 
-  /* 2. Thanh Chủ đề nóng di động */
+  /* Thanh chủ đề nóng */
   .noi-dung-chu-de-nong {
     gap: 14px;
     padding-top: 10px;
@@ -202,7 +200,7 @@
     font-size: 14px;
   }
 
-  /* 3. Dải Tin nóng di động */
+  /* Khối tin nóng */
   .dai-tin-nong {
     padding: 24px 0 28px;
   }
@@ -236,7 +234,7 @@
     display: none;
   }
 
-  /* 4. Thứ tự khối Trang chủ di động: 9 bài -> Tin nhanh -> Sự kiện -> Bản tin -> Xem thêm */
+  /* Sắp xếp lại thứ tự các khối trên trang chủ */
   .noi-dung-trang-chu {
     padding: 26px 0 40px;
   }
@@ -257,16 +255,16 @@
     width: 100%;
   }
 
-  .cot-ben-phai {
+  .khung-xem-them {
     order: 3;
+    width: 100%;
+  }
+
+  .cot-ben-phai {
+    order: 4;
     width: 100%;
     border-left: 0;
     padding-left: 0;
-  }
-
-  .khung-xem-them {
-    order: 4;
-    width: 100%;
   }
 
   .luoi-2-cot,
@@ -275,7 +273,7 @@
     gap: 24px;
   }
 
-  /* Tin nhanh trên di động căn trái khớp Figma, bỏ đường kẻ ngăn giữa các khối cột phải */
+  /* Tin nhanh căn trái và ẩn đường kẻ ngăn giữa các khối bên phải */
   .cot-ben-phai .duong-ke-ngang {
     display: none;
   }
@@ -310,7 +308,7 @@
     font-size: 16px;
   }
 
-  /* 5. Trang Bài báo podcast di động */
+  /* Trang bài viết */
   .tieu-de-bai-viet,
   .tieu-de-trang {
     font-size: 26px;
@@ -329,7 +327,7 @@
     font-size: 16px;
   }
 
-  /* 6. Trang Chủ đề di động (2 cột x 4 hàng khớp Figma 169x112px) */
+  /* Trang chủ đề xếp 2 cột */
   .luoi-chu-de {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -343,7 +341,7 @@
     font-size: 20px;
   }
 
-  /* 7. Trang Tìm kiếm di động có ô nhập + nút đỏ */
+  /* Ô tìm kiếm trên điện thoại */
   .o-tim-kiem-dien-thoai {
     display: flex;
   }
@@ -354,12 +352,13 @@
   }
 
   .o-tim-kiem-dien-thoai .nut-do {
+    min-width: 0;
     height: 44px;
     padding: 0 14px;
     white-space: nowrap;
   }
 
-  /* 8. Chân trang di động xếp dọc + 4 icon MXH nằm ngang 1 hàng */
+  /* Chân trang xếp dọc */
   .luoi-chan-trang {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -372,7 +371,7 @@
     padding-top: 6px;
   }
 
-  /* 9. Trình phát Podcast di động (khớp frame ĐT Trình phát) */
+  /* Thanh phát podcast trên điện thoại */
   .noi-dung-podcast {
     grid-template-columns: 1fr;
     gap: 10px;

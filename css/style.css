@@ -1,9 +1,4 @@
-/* ==========================================================================
-   NHỊP NGÀY — CSS chính (Giao diện Desktop khớp Figma 1280px)
-   Màu sắc: #1c1f26 (tối), #ff4b52 (đỏ logo), #c01f25 (đỏ nhấn),
-            #f1f2f4 (xám nhẹ), #2baef0 (xanh hộp bản tin), #ffffff (trắng)
-   Font chữ: Noto Serif (tiêu đề) + Roboto (nội dung & giao diện)
-   ========================================================================== */
+/* CSS giao diện chính trang báo Nhịp Ngày */
 
 :root {
   --mau-toi: #1c1f26;
@@ -63,7 +58,7 @@ ul {
   padding-right: 40px;
 }
 
-/* ==================== 1. ĐẦU TRANG ==================== */
+/* Đầu trang */
 .dau-trang {
   background: var(--mau-toi);
   color: #ffffff;
@@ -180,7 +175,7 @@ ul {
   align-items: center;
 }
 
-/* Nút & bảng menu di động (ẩn trên máy tính) */
+/* Menu trên điện thoại (ẩn khi xem máy tính) */
 .nut-mo-menu {
   display: none;
   flex-direction: column;
@@ -266,7 +261,7 @@ ul {
   border-bottom-color: var(--mau-do-logo);
 }
 
-/* ==================== 2. THANH CHỦ ĐỀ NÓNG ==================== */
+/* Thanh chủ đề nóng */
 .noi-dung-chu-de-nong {
   display: flex;
   align-items: center;
@@ -304,7 +299,7 @@ ul {
   text-decoration: underline;
 }
 
-/* ==================== 3. TRANG CHỦ — DẢI TIN NÓNG ==================== */
+/* Khối tin nóng trang chủ */
 .dai-tin-nong {
   background:
     linear-gradient(rgba(20, 24, 34, 0.78), rgba(16, 19, 28, 0.88)),
@@ -321,14 +316,18 @@ ul {
 }
 
 .nhan-do {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 134px;
+  height: 37px;
+  padding: 0 24px;
   background: var(--mau-do);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
-  padding: 5px 14px;
   border-radius: 2px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .tieu-de-tin-nong {
@@ -350,13 +349,17 @@ ul {
 }
 
 .nut-do {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 121px;
+  height: 44px;
+  padding: 0 26px;
   background: var(--mau-do);
   color: #ffffff;
   border: 0;
-  padding: 12px 28px;
   font-family: var(--font-chinh);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   border-radius: 2px;
   cursor: pointer;
@@ -413,16 +416,16 @@ ul {
   color: #b7becb;
 }
 
-/* ==================== 4. TRANG CHỦ — NỘI DUNG CHÍNH ==================== */
+/* Nội dung chính trang chủ */
 .noi-dung-trang-chu {
   padding: 40px 0 56px;
 }
 
 .bo-cuc-trang-chu {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 364px;
+  grid-template-columns: minmax(0, 1fr) 352px;
   gap: 44px 48px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .tieu-de-khoi {
@@ -445,7 +448,7 @@ ul {
   gap: 28px;
 }
 
-/* Thẻ bài viết dùng chung */
+/* Thẻ bài viết */
 .khung-anh {
   overflow: hidden;
   margin-bottom: 10px;
@@ -489,7 +492,7 @@ ul {
   color: var(--mau-chu-mo);
 }
 
-/* Cột phải Trang chủ (có đường kẻ dọc phân cách) */
+/* Cột bên phải trang chủ */
 .cot-ben-phai {
   border-left: 1px solid #d5d8de;
   padding-left: 40px;
@@ -498,18 +501,18 @@ ul {
 .hop-tin-nhanh {
   background: var(--nen-xam);
   border-top: 2px solid var(--mau-toi);
-  padding: 22px 20px;
+  padding: 26px 24px;
   text-align: center;
 }
 
 .tieu-de-tin-nhanh {
   font-family: var(--font-tieu-de);
-  font-size: 22px;
+  font-size: 24px;
   margin-bottom: 18px;
 }
 
 .ds-tin-nhanh li {
-  padding: 12px 0;
+  padding: 15px 0;
 }
 
 .ds-tin-nhanh a {
@@ -606,7 +609,7 @@ ul {
   background: #2b2f3a;
 }
 
-/* ==================== 5. ĐƯỜNG DẪN & CÁC TRANG CON ==================== */
+/* Đường dẫn và các trang con */
 .duong-dan {
   display: flex;
   align-items: center;
@@ -644,7 +647,7 @@ ul {
   margin-bottom: 22px;
 }
 
-/* ==================== 6. TRANG BÀI BÁO PODCAST ==================== */
+/* Trang bài viết podcast */
 .trang-bai-viet {
   padding-bottom: 60px;
 }
@@ -674,7 +677,7 @@ ul {
   font-weight: 500;
 }
 
-/* Khối Tác giả & Người đọc podcast (khớp Figma) */
+/* Tác giả và người đọc podcast */
 .thanh-tac-gia {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -758,7 +761,7 @@ ul {
   margin-top: 32px;
 }
 
-/* ==================== 7. TRANG CHỦ ĐỀ (4x2 Ô CHỦ ĐỀ) ==================== */
+/* Trang chủ đề */
 .luoi-chu-de {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -804,7 +807,7 @@ ul {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
 }
 
-/* ==================== 8. TRANG TÌM KIẾM ==================== */
+/* Trang tìm kiếm */
 .o-tim-kiem-dien-thoai {
   display: none;
   gap: 8px;
@@ -830,7 +833,7 @@ ul {
   margin: 0 0 28px;
 }
 
-/* ==================== 9. CHÂN TRANG ==================== */
+/* Chân trang */
 .chan-trang {
   background: var(--mau-toi);
   color: #d0d4dc;
@@ -905,7 +908,7 @@ ul {
   object-fit: cover;
 }
 
-/* ==================== 10. TRÌNH PHÁT PODCAST CỐ ĐỊNH ==================== */
+/* Thanh phát podcast cố định ở cuối màn hình */
 .thanh-podcast {
   position: fixed;
   left: 0;
@@ -1060,7 +1063,7 @@ ul {
   width: 72px;
 }
 
-/* ==================== 11. NÚT QUAY LẠI ĐẦU TRANG ==================== */
+/* Nút quay lại đầu trang */
 .nut-len-dau-trang {
   position: fixed;
   right: 28px;

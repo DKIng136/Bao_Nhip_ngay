@@ -1,7 +1,4 @@
-/* ==========================================================================
-   DỮ LIỆU CÁC CHỦ ĐỀ VÀ BÀI BÁO — NHỊP NGÀY
-   Dùng chung cho trang Chuyên mục (chuyen-muc.html) và trang Bài viết (bai-viet.html)
-   ========================================================================== */
+// Danh sách chủ đề và bài báo mẫu
 
 const DANH_SACH_CHU_DE = {
   'thoi-su': 'Thời sự',

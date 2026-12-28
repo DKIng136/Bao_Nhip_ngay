@@ -1,11 +1,6 @@
-/* JavaScript cơ bản:
-   1. Đóng/mở menu di động
-   2. Lọc bài theo từ khóa ở trang Tìm kiếm (tim-kiem.html)
-   3. Lọc bài theo đúng chủ đề ở trang Chuyên mục (chuyen-muc.html?chu-de=...)
-   4. Hiển thị đúng bài báo được bấm ở trang Bài viết (bai-viet.html?ma=...)
-*/
+// Xử lý menu điện thoại, nút lên đầu trang, tìm kiếm, lọc chủ đề và tải nội dung bài viết
 
-// Tạo HTML cho 1 thẻ bài viết dùng chung
+// Tạo thẻ bài viết
 function taoTheBaiViet(bai) {
   return (
     '<article class="the-bai-viet">' +
@@ -22,7 +17,7 @@ function taoTheBaiViet(bai) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Đóng / mở menu trên màn hình điện thoại
+  // Đóng mở menu điện thoại
   const nutMo = document.getElementById('nut-mo-menu');
   const nutDong = document.getElementById('nut-dong-menu');
   const menuDt = document.getElementById('menu-dien-thoai');
@@ -39,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
-  // Nút quay lại đầu trang: cuộn xuống > 250px thì hiện, bấm vào sẽ cuộn mượt lên đầu
+  // Nút quay lại đầu trang khi cuộn xuống
   const nutLenDau = document.getElementById('nut-len-dau-trang');
   if (nutLenDau) {
     window.addEventListener('scroll', () => {
@@ -52,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const thamSo = new URLSearchParams(window.location.search);
 
-  // 2. Trang Tìm kiếm: lọc bài theo từ khóa ?q= (đơn giản, dùng chung dữ liệu bài viết)
+  // Lọc bài theo từ khóa ở trang tìm kiếm
   const luoiKetQua = document.getElementById('luoi-ket-qua-tim-kiem');
   if (luoiKetQua && typeof DANH_SACH_BAI_VIET !== 'undefined') {
     const tuKhoa = (thamSo.get('q') || '').trim();
@@ -70,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'Tìm thấy ' + ketQua.length + ' bài viết' + (tuKhoa ? ' cho từ khóa "' + tuKhoa + '"' : '');
   }
 
-  // 3. Trang Chuyên mục: lọc bài theo đúng ?chu-de=...
+  // Lọc bài theo chủ đề ở trang chuyên mục
   const luoiChuyenMuc = document.getElementById('luoi-bai-chuyen-muc');
   if (luoiChuyenMuc && typeof DANH_SACH_BAI_VIET !== 'undefined') {
     const maChuDe = thamSo.get('chu-de') || 'cong-nghe';
@@ -88,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
       : '<p>Hiện chưa có bài viết trong chuyên mục này.</p>';
   }
 
-  // 4. Trang Bài viết: hiển thị đúng bài báo theo ?ma=...
+  // Đổ nội dung bài báo tương ứng ở trang bài viết
   const tieuDeBaiEl = document.getElementById('tieu-de-bai');
   if (tieuDeBaiEl && typeof DANH_SACH_BAI_VIET !== 'undefined') {
     const maBai = thamSo.get('ma') || DANH_SACH_BAI_VIET[0].ma;
@@ -137,14 +132,14 @@ document.addEventListener('DOMContentLoaded', function () {
         bai.noiDung.map((doan) => '<p>' + doan + '</p>').join('');
     }
 
-    // Cập nhật 3 bài ở mục Đọc tiếp (bỏ bài hiện tại)
+    // Hiện 3 bài khác ở mục đọc tiếp
     const luoiDocTiep = document.getElementById('luoi-doc-tiep');
     if (luoiDocTiep) {
       const baiKhac = DANH_SACH_BAI_VIET.filter((b) => b.ma !== bai.ma).slice(0, 3);
       luoiDocTiep.innerHTML = baiKhac.map(taoTheBaiViet).join('');
     }
 
-    // Cập nhật thanh trình phát Podcast khớp đúng bài đang đọc
+    // Cập nhật thông tin trên thanh podcast theo bài đang đọc
     const anhBiaPodcast = document.getElementById('anh-bia-podcast');
     const nhanPodcast = document.getElementById('nhan-podcast');
     const tieuDePodcast = document.getElementById('tieu-de-podcast');
